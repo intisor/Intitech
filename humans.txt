@@ -1,12 +1,13 @@
 /* TEAM */
-Developer: IntiTech
+Developer: Abdulawwal Intisor Mawupego
 Site: https://intitech.dev/
-Location: Global
-Role: Frontend Architecture, UI/UX Design, AEO & AI Integration
+Location: Akure, Nigeria
+Role: Systems engineer — offline-first software, .NET, data, interface
+Contact: abdulawwalintisor777@gmail.com
 
 /* SITE */
-Last update: 2026/07/09
+Last update: 2026/11/27
 Language: English
-Standards: HTML5, CSS3, ES6, Generative AI (AEO)
-Components: GSAP, Modern CSS Variables
-Software: Visual Studio Code, Supabase
+Standards: HTML5, CSS3, ES2020
+Components: Static HTML, self-hosted fonts, no framework, no trackers
+Software: VS Code, .NET, SQLite
