@@ -1,0 +1,6 @@
+{
+    "name": "intitech-lab",
+    "private": true,
+    "type": "module",
+    "description": "Deterministic engine for the Field Ledger simulation. Dev-only; not shipped as a package."
+}
