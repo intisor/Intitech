@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZikFash — Case study | INTITECH</title>
+    <meta name="description" content="How ZikFash replaced paper measurement notebooks in a bespoke tailoring workshop with a 2D anatomical rig, device-first writes and SQLite WAL.">
+    <link rel="canonical" href="https://intitech.dev/work/zikfash.html">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#faf9f5">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="INTITECH">
+    <meta property="og:title" content="ZikFash — from measurement notebooks to a 2D body rig">
+    <meta property="og:description" content="A tailoring workshop OS built on device-first writes, an SVG measurement rig and SQLite WAL.">
+    <meta property="og:url" content="https://intitech.dev/work/zikfash.html">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="mark" viewBox="0 0 24 24">
+            <path d="M4.6 20.4 3.9 7.4A1.6 1.6 0 0 1 5.5 5.7h13a1.6 1.6 0 0 1 1.6 1.7l-.7 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M5.2 8.2c1.8-1 4.2-1.6 6.8-1.6s5 .6 6.8 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M12 6.8v12.9" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1.6"/>
+        </symbol>
+    </svg>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="../index.html">
+                <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+                <span class="brand-name">INTITECH</span>
+                <span class="brand-sub">Systems</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <a href="index.html" aria-current="page">Systems</a>
+                <a href="../paperless.html">Paperless</a>
+                <a href="../approach/index.html">Approach</a>
+                <a href="https://blogs.intitech.dev" target="_blank" rel="noopener">Notes ↗</a>
+                <a href="../index.html#about">About</a>
+                <a class="nav-cta" href="../paperless.html#audit">Work with me</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / ZikFash</p>
+            <h1>ZikFash</h1>
+            <p class="lede">
+                A bespoke tailoring workshop used paper exercise books to record customer measurements for twenty
+                years. ZikFash replaces the book with a device-first rig that a tailor can operate with one thumb.
+            </p>
+
+            <p class="constraint-line">
+                <span class="constraint-label">Constraints</span>
+                <span>paper measurement books</span>
+                <span>one free hand</span>
+                <span>intermittent power</span>
+                <span>expensive fabric</span>
+            </p>
+
+            <dl class="case-meta">
+                <div><dt>Role</dt><dd>Founder &amp; lead engineer</dd></div>
+                <div><dt>Surface</dt><dd>Web · Blazor WASM</dd></div>
+                <div><dt>Data</dt><dd>SQLite (WAL) · IndexedDB</dd></div>
+                <div><dt>Status</dt><dd><span class="status status--live">Live</span> zikfash.com</dd></div>
+            </dl>
+        </div>
+
+        <div class="wrap case-body">
+
+            <section class="case-section">
+                <h2>01 / Reality</h2>
+                <div class="prose">
+                    <p>
+                        A customer walks in for an emergency outfit. The apprentice knows the measurements are in the
+                        book somewhere. Forty-five minutes later, three exercise books have been pulled apart on the
+                        cutting table, one page is water-damaged, and the handwriting for "waist" could be 32 or 38.
+                    </p>
+                    <p>
+                        This is not a storage problem. It is a retrieval problem under time pressure, with expensive
+                        fabric on the line. A wrong measurement is not a bug report; it is a ruined outfit and a
+                        customer who does not come back.
+                    </p>
+                    <p>
+                        Generic CRMs make it worse. They assume a form with a list of fields. Tailoring is spatial:
+                        the numbers belong to points on a body, and the relationship between those points is what
+                        determines whether the garment hangs correctly.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>02 / Intervention</h2>
+                <div class="prose">
+                    <p>
+                        The record becomes a body, not a form. The tailor taps a landmark on a proportional figure,
+                        enters the measurement, and the rig stores it against that point. Posture notes, fabric
+                        choices and order stage live on the same customer record.
+                    </p>
+                    <p>
+                        Everything is written to the device first. A power cut in the middle of a session cannot
+                        discard a measurement that has already been committed locally; the cloud copy catches up
+                        when there is a connection worth using.
+                    </p>
+
+                    <figure class="figure">
+                        <svg viewBox="0 0 220 260" class="rig" role="img" aria-label="Schematic of the ZikFash body rig showing shoulder, chest, waist, hip and inseam measurement nodes on a proportional figure.">
+                            <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="110" cy="34" r="16"/>
+                                <path d="M110 50v12"/>
+                                <path d="M66 72h88"/>
+                                <path d="M66 72l8 60"/>
+                                <path d="M154 72l-8 60"/>
+                                <path d="M74 132h72"/>
+                                <path d="M74 132l-4 18"/>
+                                <path d="M146 132l4 18"/>
+                                <path d="M70 150h80"/>
+                                <path d="M70 150l-10 82"/>
+                                <path d="M150 150l10 82"/>
+                                <path d="M66 72l-20 68"/>
+                                <path d="M154 72l20 68"/>
+                                <path d="M110 150v82" stroke-dasharray="2 3" opacity="0.55"/>
+                            </g>
+
+                            <g stroke="var(--accent)" stroke-width="0.9" fill="none" opacity="0.7">
+                                <path d="M66 72 36 50"/>
+                                <path d="M110 95h48"/>
+                                <path d="M110 132h48"/>
+                                <path d="M110 196h48"/>
+                            </g>
+
+                            <g fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5">
+                                <circle cx="66" cy="72" r="3.2"/>
+                                <circle cx="110" cy="95" r="3.2"/>
+                                <circle cx="110" cy="132" r="3.2"/>
+                                <circle cx="110" cy="150" r="3.2"/>
+                                <circle cx="110" cy="196" r="3.2"/>
+                            </g>
+
+                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="6.4" letter-spacing="0.6">
+                                <text x="6" y="44">SHOULDER</text>
+                                <text x="162" y="94">CHEST</text>
+                                <text x="162" y="131">WAIST</text>
+                                <text x="162" y="195">INSEAM</text>
+                                <text x="162" y="154">HIP</text>
+                            </g>
+                        </svg>
+                        <figcaption>
+                            Fig. 01 — Measurement nodes and proportional panel lines on the ZikFash rig. Schematic,
+                            not a product screenshot.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="figure">
+                        <img src="../assets/screenshots/zikfash-live.png" alt="Live desktop view of ZikFash — Digital Measurement Book, AI Fashion Studio and Tailor Operating System at zikfash.com" loading="lazy" width="1280" height="800">
+                        <figcaption>
+                            Fig. 02 — Live production capture of zikfash.com (1280×800).
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>03 / Architecture</h2>
+                <div class="prose">
+                    <ul>
+                        <li><strong>Client:</strong> Blazor WebAssembly with an SVG rig. Coordinates are stored as JSON against landmark IDs, so the figure stays resolution-independent and printable.</li>
+                        <li><strong>Local store:</strong> SQLite in WAL mode. The write path never waits on the network; the UI shows the record as committed, not as "saving".</li>
+                        <li><strong>Sync:</strong> queued deltas replicate asynchronously to the central store when connectivity returns. Conflicts are surfaced to the tailor rather than silently overwritten.</li>
+                        <li><strong>Output:</strong> a cut sheet generated from the stored coordinates, plus a customer-facing summary that can be shared remotely.</li>
+                        <li><strong>Dictation:</strong> measurements can be spoken into the same fields, so the tape stays in one hand instead of two.</li>
+                    </ul>
+                    <p>
+                        The design constraint that shaped everything: the device is the source of truth until the
+                        network proves otherwise. On a workshop connection that drops every few minutes, that is not
+                        an optimisation; it is the difference between a usable tool and a demo.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>04 / Evidence</h2>
+                <div class="prose">
+                    <table class="evidence">
+                        <thead>
+                            <tr>
+                                <th scope="col">Property</th>
+                                <th scope="col">State</th>
+                                <th scope="col">Basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Record commits on the device before any network call</td>
+                                <td>Implemented</td>
+                                <td>SQLite WAL write path</td>
+                            </tr>
+                            <tr>
+                                <td>18+ measurement landmarks on the rig</td>
+                                <td>Implemented</td>
+                                <td>Rig coordinate set</td>
+                            </tr>
+                            <tr>
+                                <td>Queued changes replay after reconnect</td>
+                                <td>Implemented</td>
+                                <td>Local delta queue</td>
+                            </tr>
+                            <tr>
+                                <td>Node deformation under 15ms on low-end Android</td>
+                                <td><span class="target">Target</span></td>
+                                <td>Not yet benchmarked</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="note">
+                        Numbers without a published artifact are marked <span class="target">Target</span>. I would
+                        rather show three verified rows than twelve impressive ones.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>05 / Limits</h2>
+                <div class="prose">
+                    <p>
+                        The next hard problem is conflict resolution when two devices edit the same customer offline.
+                        The plan is a deterministic merge order on the measurement set, not last-write-wins, because a
+                        tailor re-measuring a returning customer should not silently erase a colleague's correction.
+                    </p>
+                    <p>
+                        After that: onboarding that takes a tailor from "I have never used this" to a complete customer
+                        record in under ten minutes.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>06 / Links</h2>
+                <div class="prose">
+                    <ul>
+                        <li><a href="https://zikfash.com" target="_blank" rel="noopener">zikfash.com ↗</a> — the live product.</li>
+                        <li><a href="../zikfash/index.html">ZikFash product page →</a> — the shorter pitch.</li>
+                        <li>Source code — private while the workshop data model settles.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <nav class="article-nav" aria-label="Case study navigation">
+                <a href="index.html">← All systems</a>
+                <a href="viidii.html">Next: VIIDII →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="../index.html">
+                        <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+                        <span class="brand-name">INTITECH</span>
+                    </a>
+                    <p class="footer-tagline">I build what's needed.</p>
+                    <p class="presence">
+                        <span class="presence-label">Lagos</span>
+                        <span id="clock">—</span><span class="presence-zone">WAT</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="footer-col-title">Elsewhere</p>
+                    <div class="footer-links">
+                        <a href="https://github.com/intisor" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="https://x.com/intitechdev" target="_blank" rel="noopener">X / Twitter ↗</a>
+                        <a href="https://linkedin.com/in/intitechdev" target="_blank" rel="noopener">LinkedIn ↗</a>
+                        <a href="https://blogs.intitech.dev" target="_blank" rel="noopener">Notes ↗</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-col-title">Site</p>
+                    <div class="footer-links">
+                        <a href="../index.html">Home</a>
+                        <a href="../paperless.html">Paperless</a>
+                        <a href="../approach/index.html">Approach</a>
+                        <a href="../field-notes/">Field notes</a>
+                        <a href="../lab/">Lab</a>
+                        <a href="../privacy.html">Privacy</a>
+                        <a href="mailto:abdulawwalintisor777@gmail.com">Email</a>
+                    </div>
+                </div>
+            </div>
+            <div class="colophon">
+                <span>© 2026 Abdulawwal Intisor Mawupego</span>
+                <span>Static HTML · no framework · no trackers</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SitePulse MEP — Case study | INTITECH</title>
+    <meta name="description" content="SitePulse turns a phone's microphone and accelerometer into an on-device vibration analyzer, scored against ISO 20816 and exported as a PDF certificate.">
+    <link rel="canonical" href="https://intitech.dev/work/sitepulse.html">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#faf9f5">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="INTITECH">
+    <meta property="og:title" content="SitePulse MEP — a spectrum analyzer in a phone">
+    <meta property="og:description" content="On-device FFT, ISO 20816 severity zones and an offline PDF certificate for generator and pump diagnostics.">
+    <meta property="og:url" content="https://intitech.dev/work/sitepulse.html">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="mark" viewBox="0 0 24 24">
+            <path d="M4.6 20.4 3.9 7.4A1.6 1.6 0 0 1 5.5 5.7h13a1.6 1.6 0 0 1 1.6 1.7l-.7 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M5.2 8.2c1.8-1 4.2-1.6 6.8-1.6s5 .6 6.8 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M12 6.8v12.9" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1.6"/>
+        </symbol>
+    </svg>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="../index.html">
+                <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+                <span class="brand-name">INTITECH</span>
+                <span class="brand-sub">Systems</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <a href="index.html" aria-current="page">Systems</a>
+                <a href="../paperless.html">Paperless</a>
+                <a href="../approach/index.html">Approach</a>
+                <a href="https://blogs.intitech.dev" target="_blank" rel="noopener">Notes ↗</a>
+                <a href="../index.html#about">About</a>
+                <a class="nav-cta" href="../paperless.html#audit">Work with me</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / SitePulse MEP</p>
+            <h1>SitePulse MEP</h1>
+            <p class="lede">
+                The traditional diagnostic tool in a plant room is a screwdriver held against the ear. SitePulse
+                replaces the screwdriver with a phone, and the guess with a spectrum.
+            </p>
+
+            <p class="constraint-line">
+                <span class="constraint-label">Constraints</span>
+                <span>analyzers cost $5,000</span>
+                <span>loud plant rooms</span>
+                <span>no connectivity</span>
+                <span>uncalibrated hardware</span>
+            </p>
+
+            <dl class="case-meta">
+                <div><dt>Role</dt><dd>Systems &amp; DSP engineer</dd></div>
+                <div><dt>Surface</dt><dd>Android</dd></div>
+                <div><dt>Data</dt><dd>On-device FFT</dd></div>
+                <div><dt>Status</dt><dd><span class="status status--built">Built</span> internal build</dd></div>
+            </dl>
+        </div>
+
+        <div class="wrap case-body">
+
+            <section class="case-section">
+                <h2>01 / Reality</h2>
+                <div class="prose">
+                    <p>
+                        In a plant room, the traditional diagnostic tool is a screwdriver held against a bearing and
+                        pressed to the ear. It works because an experienced engineer can hear the difference between a
+                        worn bearing and a loose belt. It also produces no record, and it does not scale past whoever
+                        is on shift.
+                    </p>
+                    <p>
+                        A proper vibration analyzer costs more than the generator it is monitoring. So the failure is
+                        found when it becomes a breakdown, usually at the worst possible hour.
+                    </p>
+                    <p>
+                        The information needed to catch it earlier is already in the room: vibration and sound. The
+                        phone in the engineer's pocket has sensors for both.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>02 / Intervention</h2>
+                <div class="prose">
+                    <p>
+                        SitePulse turns the phone into the instrument. The microphone and accelerometer feed an FFT;
+                        the spectrum is checked for the signatures of bearing wear, cavitation and unbalance; the
+                        result is scored against ISO 20816 severity zones for the machine class.
+                    </p>
+                    <p>
+                        The output is a PDF certificate the facility manager can attach to a maintenance request, not
+                        a graph only an engineer can read. Everything runs on the device, because plant rooms are
+                        where connectivity goes to die.
+                    </p>
+
+                    <figure class="figure">
+                        <svg viewBox="0 0 560 280" role="img" aria-label="Schematic: a frequency spectrum with peaks at one, two and three times running speed plus a bearing signature, mapped onto ISO 20816 severity bands.">
+                            <g fill="none" stroke="var(--rule)" stroke-width="1">
+                                <path d="M52 50h468M52 92h468M52 134h468M52 176h468"/>
+                            </g>
+                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
+                                <path d="M52 50v186h468"/>
+                                <path d="M52 236v-5M148 236v-5M244 236v-5M340 236v-5M436 236v-5M520 236v-5"/>
+                            </g>
+                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.8" letter-spacing="0.3">
+                                <text x="46" y="250">0</text>
+                                <text x="138" y="250">100</text>
+                                <text x="234" y="250">200</text>
+                                <text x="330" y="250">300</text>
+                                <text x="426" y="250">400</text>
+                                <text x="506" y="250">500 Hz</text>
+                                <text x="46" y="46">dB</text>
+                            </g>
+
+                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1.2" stroke-linejoin="round">
+                                <path d="M52 214l14-4 14 3 12-6 10 4 12-3 10 2 10-5 12 4 12-2 10 3 12-26 8 22 10-4 12 4 12-44 8 39 10-2 12 5 10-4 12 2 12-5 10 8 12-4 10 2 12-3 10 4 12-2 10 3 12-6 10 5 12-2 10 6 12-4 10 3 12-2 12 4 10-5 12 3 10-2 12 4 10-3 12 2 10-1 12 3 10-2 12 3 10-2 12 2 10-3 12 2 10-2 12 1 10-2 12 2"/>
+                            </g>
+
+                            <g fill="var(--accent)">
+                                <circle cx="164" cy="188" r="2.6"/>
+                                <circle cx="268" cy="156" r="2.6"/>
+                                <circle cx="372" cy="212" r="2.6"/>
+                            </g>
+                            <g fill="var(--accent)" opacity="0.18">
+                                <path d="M160 236h8v-52h-8z"/>
+                                <path d="M264 236h8v-84h-8z"/>
+                                <path d="M368 236h8v-28h-8z"/>
+                            </g>
+                            <g fill="var(--accent)" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="0.3">
+                                <text x="152" y="270">1×</text>
+                                <text x="256" y="270">2×</text>
+                                <text x="358" y="270">3×</text>
+                            </g>
+
+                            <g fill="none" stroke="var(--ink)" stroke-width="1">
+                                <path d="M300 236v-46" stroke-dasharray="2 3"/>
+                                <circle cx="300" cy="186" r="3.4"/>
+                            </g>
+                            <g fill="var(--ink)" font-family="ui-monospace, monospace" font-size="5.8" letter-spacing="0.4">
+                                <text x="308" y="184">BEARING</text>
+                                <text x="308" y="192">SIDEBAND</text>
+                            </g>
+
+                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.8" letter-spacing="0.4">
+                                <text x="532" y="56">D</text>
+                                <text x="532" y="98">C</text>
+                                <text x="532" y="140">B</text>
+                                <text x="532" y="182">A</text>
+                            </g>
+                            <g stroke="var(--rule-strong)" stroke-width="0.8">
+                                <path d="M520 50h6M520 92h6M520 134h6M520 176h6"/>
+                            </g>
+                        </svg>
+                        <figcaption>
+                            Fig. 01 — Harmonic peaks and a bearing sideband on a synthetic spectrum, mapped to ISO 20816
+                            zones A–D. Schematic, not a field measurement.
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>03 / Architecture</h2>
+                <div class="prose">
+                    <ul>
+                        <li><strong>Capture:</strong> Android <code>SensorManager</code> at the highest stable sample rate the device exposes, with a fixed capture window.</li>
+                        <li><strong>DSP:</strong> a C++ NDK FFT with windowing and averaging; peaks are isolated around shaft and blade-pass frequencies.</li>
+                        <li><strong>Analysis:</strong> harmonic families, sidebands and the broadband floor are compared against expected values for the machine class.</li>
+                        <li><strong>Standard:</strong> ISO 20816 severity zones for the machine class, not a home-grown score.</li>
+                        <li><strong>Output:</strong> an on-device PDF certificate. No upload, no account, no cloud round trip.</li>
+                    </ul>
+                    <p>
+                        Running everything locally is the easy half. The hard half is being honest about what a phone
+                        microphone can and cannot measure, which is why the calibration status is printed on the
+                        certificate rather than hidden in a settings screen.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>04 / Evidence</h2>
+                <div class="prose">
+                    <table class="evidence">
+                        <thead>
+                            <tr>
+                                <th scope="col">Property</th>
+                                <th scope="col">State</th>
+                                <th scope="col">Basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>On-device FFT from phone sensors</td>
+                                <td>Implemented</td>
+                                <td>Android NDK path</td>
+                            </tr>
+                            <tr>
+                                <td>ISO 20816 severity mapping</td>
+                                <td>Implemented</td>
+                                <td>Zone calculation</td>
+                            </tr>
+                            <tr>
+                                <td>PDF certificate generated offline</td>
+                                <td>Implemented</td>
+                                <td>On-device export</td>
+                            </tr>
+                            <tr>
+                                <td>Accuracy against a calibrated analyzer</td>
+                                <td><span class="target">Target</span></td>
+                                <td>No comparison set</td>
+                            </tr>
+                            <tr>
+                                <td>Microphone response compensated per device</td>
+                                <td><span class="target">Target</span></td>
+                                <td>Not implemented</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="note">
+                        This table is the honest version. The FFT and the standard mapping exist; the calibration
+                        chain does not, and no measurement claim should be read without that caveat.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>05 / Limits</h2>
+                <div class="prose">
+                    <p>
+                        Calibration is the whole game and it is not finished. Phone microphones roll off at low
+                        frequencies, and an accelerometer is not a piezoelectric transducer. Without a reference
+                        measurement, the app can show a trend but should not be trusted as an absolute severity
+                        reading. The interface says so on the result screen.
+                    </p>
+                    <p>
+                        The acoustic environment is the second problem: a generator room is loud in ways that mask the
+                        exact signature being measured. Contact measurement through the phone body is more reliable
+                        than free-air recording, but it is still not a mounted transducer.
+                    </p>
+                    <p>
+                        Next: a one-point calibration routine against a known reference, and a device profile table for
+                        the phones that actually show up in the field.
+                    </p>
+                </div>
+            </section>
+
+            <section class="case-section">
+                <h2>06 / Links</h2>
+                <div class="prose">
+                    <ul>
+                        <li><span class="placeholder">Android build link pending.</span> The app runs on internal devices.</li>
+                        <li>Source — private while the calibration path is unfinished.</li>
+                        <li><span class="placeholder">Screenshots pending.</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <nav class="article-nav" aria-label="Case study navigation">
+                <a href="chatlasso.html">← ChatLasso</a>
+                <a href="smallurl.html">Next: SmallURL →</a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="../index.html">
+                        <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+                        <span class="brand-name">INTITECH</span>
+                    </a>
+                    <p class="footer-tagline">I build what's needed.</p>
+                    <p class="presence">
+                        <span class="presence-label">Lagos</span>
+                        <span id="clock">—</span><span class="presence-zone">WAT</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="footer-col-title">Elsewhere</p>
+                    <div class="footer-links">
+                        <a href="https://github.com/intisor" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="https://x.com/intitechdev" target="_blank" rel="noopener">X / Twitter ↗</a>
+                        <a href="https://linkedin.com/in/intitechdev" target="_blank" rel="noopener">LinkedIn ↗</a>
+                        <a href="https://blogs.intitech.dev" target="_blank" rel="noopener">Notes ↗</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-col-title">Site</p>
+                    <div class="footer-links">
+                        <a href="../index.html">Home</a>
+                        <a href="../paperless.html">Paperless</a>
+                        <a href="../approach/index.html">Approach</a>
+                        <a href="../field-notes/">Field notes</a>
+                        <a href="../lab/">Lab</a>
+                        <a href="../privacy.html">Privacy</a>
+                        <a href="mailto:abdulawwalintisor777@gmail.com">Email</a>
+                    </div>
+                </div>
+            </div>
+            <div class="colophon">
+                <span>© 2026 Abdulawwal Intisor Mawupego</span>
+                <span>Static HTML · no framework · no trackers</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js" defer></script>
+</body>
+</html>
