@@ -1,0 +1,197 @@
+/* Proof console — three failure modes on one page. Inherits .demo from
+   ../paperless/demo.css and the house rules from ../style.css. */
+
+.proof-panel[hidden] {
+    display: none;
+}
+
+.proof-prompt {
+    margin-bottom: 1rem;
+    max-width: 60ch;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.proof-panel .demo-controls {
+    padding: 0.9rem 0 0;
+    border-top: 0;
+}
+
+.proof-panel .demo-readout {
+    margin-top: 0.9rem;
+}
+
+/* ---------------------------------------------------------- throttle */
+
+.rec-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-height: 1.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.rec-dot {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    color: var(--faint);
+}
+
+.rec-dot.is-synced {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+.rec-dot.is-queued {
+    border-color: var(--warn);
+    color: var(--warn);
+}
+
+/* ------------------------------------------------------------ steal */
+
+.steal {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 760px) {
+    .steal {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.steal-card {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    min-height: 9.5rem;
+    padding: 1rem;
+    border: 1px solid var(--ink);
+}
+
+.steal-cap {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.steal-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.steal-line {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink-2);
+}
+
+.steal-note {
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.steal-card.is-stolen {
+    border-color: var(--fail);
+}
+
+.steal-card.is-stolen .steal-name,
+.steal-card.is-stolen .steal-line {
+    color: var(--fail);
+}
+
+.steal-list {
+    display: grid;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+}
+
+.steal-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.72rem;
+}
+
+.steal-list span {
+    color: var(--muted);
+}
+
+.steal-list strong {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-align: right;
+}
+
+/* ---------------------------------------------------------- measured */
+
+.measure {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+}
+
+.measure > div {
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1rem 1rem 0;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+
+.measure > div:nth-child(2n) {
+    border-right: 0;
+}
+
+.measure > div:nth-child(n + 3) {
+    border-bottom: 0;
+}
+
+@media (min-width: 760px) {
+    .measure {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .measure > div {
+        padding: 1.1rem 1.2rem 1.2rem 0;
+        border-bottom: 0;
+        border-right: 1px solid var(--rule);
+    }
+
+    .measure > div:nth-child(2n) {
+        border-right: 1px solid var(--rule);
+    }
+
+    .measure > div:nth-child(n + 3) {
+        border-bottom: 0;
+    }
+
+    .measure > div:last-child {
+        border-right: 0;
+    }
+}
+
+.measure-v {
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    color: var(--ink);
+}
