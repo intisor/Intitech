@@ -1,0 +1,275 @@
+/* Field-note kit — a form on the left, the printed sheet on the right.
+   Inherits tokens and controls from ../style.css. */
+
+.kit-layout {
+    display: grid;
+    gap: 1.75rem;
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .kit-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 2.5rem;
+    }
+}
+
+.kit-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.kit-field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.kit-field label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.kit-field .kit-hint {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--faint);
+}
+
+.kit-field input,
+.kit-field textarea {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.kit-field textarea {
+    min-height: 4.2rem;
+    resize: vertical;
+}
+
+.kit-field input:hover,
+.kit-field textarea:hover {
+    border-color: var(--muted);
+}
+
+.kit-field input:focus-visible,
+.kit-field textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+.kit-field input::placeholder,
+.kit-field textarea::placeholder {
+    color: var(--faint);
+}
+
+.kit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.35rem;
+}
+
+.kit-status {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.kit-status.is-warn {
+    color: var(--warn);
+}
+
+/* ------------------------------------------------------------- the sheet */
+
+.kit-sheet {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    padding: 1.2rem 1.3rem 1.1rem;
+}
+
+@media (min-width: 960px) {
+    .kit-sheet {
+        position: sticky;
+        top: 5.5rem;
+    }
+}
+
+.kit-sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.kit-sheet-title {
+    margin-top: 0.9rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.kit-sheet-meta {
+    margin-top: 0.2rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+}
+
+.kit-answers {
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+}
+
+.kit-q {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.kit-q dt {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.kit-q dd {
+    margin-top: 0.2rem;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+}
+
+.kit-q dd.is-empty {
+    color: var(--faint);
+}
+
+.kit-q dd.is-empty::before {
+    content: "—";
+}
+
+.kit-consequence {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    border-left: 2px solid var(--accent);
+    background: var(--paper-2);
+}
+
+.kit-consequence.is-empty {
+    border-left-color: var(--warn);
+}
+
+.kit-label {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.kit-consequence p:last-child {
+    margin-top: 0.25rem;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+}
+
+.kit-consequence.is-empty p:last-child {
+    color: var(--warn);
+}
+
+.kit-sheet-foot {
+    margin-top: 0.8rem;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    line-height: 1.6;
+    color: var(--faint);
+}
+
+@media print {
+    @page {
+        margin: 18mm;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    .site-header,
+    .site-footer,
+    .offer-hero,
+    .section-head,
+    .kit-form,
+    .kit-actions,
+    .kit-status,
+    .article-nav,
+    .cta-band,
+    .skip-link {
+        display: none !important;
+    }
+
+    .section {
+        padding-block: 0;
+    }
+
+    .kit-layout {
+        display: block;
+    }
+
+    .kit-sheet {
+        position: static;
+        border: 0;
+        padding: 0;
+    }
+
+    .kit-sheet-head {
+        border-color: #000000;
+        color: #000000;
+    }
+
+    .kit-q,
+    .kit-answers {
+        border-color: #999999;
+    }
+
+    .kit-consequence {
+        background: #ffffff;
+        border-left-color: #000000;
+    }
+
+    .kit-q dd,
+    .kit-consequence p:last-child,
+    .kit-sheet-meta {
+        color: #000000;
+    }
+
+    .kit-q dd.is-empty::before {
+        content: "";
+    }
+
+    .kit-sheet-foot {
+        color: #444444;
+    }
+}
