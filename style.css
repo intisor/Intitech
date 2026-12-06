@@ -507,13 +507,18 @@ h3 {
     text-decoration: none;
 }
 
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
 .btn-primary {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
     background: #000000;
     border-color: #000000;
 }
@@ -524,7 +529,7 @@ h3 {
     color: var(--ink);
 }
 
-.btn-ghost:hover {
+.btn-ghost:hover:not(:disabled) {
     border-color: var(--ink);
 }
 
@@ -3433,6 +3438,64 @@ h3 {
 
 .fn-item--empty .fn-index {
     color: var(--faint);
+}
+
+/* Process links — the three clickable demos used by the paperless pages. */
+.process-links {
+    display: grid;
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--ink);
+}
+
+.process-link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+}
+
+.process-link:hover {
+    text-decoration: none;
+}
+
+.process-link .n {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+}
+
+.process-link strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.process-link span:last-child {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.process-link:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+@media (min-width: 760px) {
+    .process-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .process-link {
+        padding: 1.1rem 1.4rem 1.2rem 0;
+        border-bottom: 0;
+    }
+
+    .process-link + .process-link {
+        padding-left: 1.4rem;
+        border-left: 1px solid var(--rule);
+    }
 }
 
 @media print {
