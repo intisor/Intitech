@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Process demos — interaction first, no images.
+   Same paper-and-ink rules as style.css: hairlines, one accent, 120ms max.
+   ========================================================================== */
+
+.demo {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+}
+
+.demo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.demo-flag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.5rem;
+    max-width: 56ch;
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.demo-flag strong {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.demo-body {
+    padding: 1rem;
+}
+
+.demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.demo-hint,
+.demo-caption {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    line-height: 1.6;
+    color: var(--faint);
+}
+
+.demo-hint {
+    margin-top: 0.8rem;
+}
+
+.demo-caption {
+    margin-top: 0.85rem;
+    max-width: 70ch;
+}
+
+.demo-caption a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.demo-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+}
+
+.demo-readout > div {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.7rem 1rem;
+    border-right: 1px solid var(--rule);
+}
+
+.demo-readout > div:last-child {
+    border-right: 0;
+}
+
+.demo-k {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.demo-v {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    color: var(--ink);
+}
+
+.demo-status {
+    min-height: 2.4rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.demo-status.is-good {
+    color: var(--live);
+}
+
+.demo-status.is-bad {
+    color: var(--fail);
+}
+
+.demo-status.is-warn {
+    color: var(--warn);
+}
+
+/* ---------------------------------------------------------- roll call */
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.3rem, 1fr));
+    gap: 0.35rem;
+}
+
+.seat {
+    aspect-ratio: 1;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.seat:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.seat[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+.seat.is-forged {
+    background: var(--fail);
+    border-color: var(--fail);
+    color: #ffffff;
+}
+
+/* ---------------------------------------------------------- body rig */
+
+.rig {
+    display: grid;
+    gap: 1.25rem;
+}
+
+@media (min-width: 760px) {
+    .rig {
+        grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+        align-items: start;
+    }
+}
+
+.rig-svg {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin-inline: auto;
+}
+
+.rig-axis {
+    stroke: var(--rule);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+}
+
+.rig-body {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.rig-guide {
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.rig-dot {
+    fill: var(--accent);
+}
+
+.rig-label {
+    font-family: var(--mono);
+    font-size: 7px;
+    fill: var(--muted);
+    letter-spacing: 0.04em;
+}
+
+.rig-panel {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+}
+
+.rig-panel input[type="text"] {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.rig-panel input[type="text"]:hover {
+    border-color: var(--muted);
+}
+
+.rig-card {
+    border: 1px solid var(--rule-strong);
+    padding: 0.85rem 1rem;
+}
+
+.demo.is-ambiguous .rig-body,
+.demo.is-ambiguous .rig-guide {
+    stroke: var(--warn);
+}
+
+.demo.is-ambiguous .rig-dot {
+    fill: var(--warn);
+}
+
+.rig-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.rig-card-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.rig-card-id {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+}
+
+.cuts {
+    display: grid;
+}
+
+.cuts > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.72rem;
+}
+
+.cuts > div:last-child {
+    border-bottom: 0;
+}
+
+.cuts dt {
+    color: var(--muted);
+}
+
+.cuts dd {
+    font-family: var(--mono);
+    color: var(--ink);
+}
+
+/* ---------------------------------------------------------- ledger */
+
+.ledger {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ledger caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.ledger th {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--ink);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.ledger td {
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-2);
+}
+
+.ledger td.name {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--ink);
+}
+
+.ledger .hash {
+    color: var(--faint);
+    font-size: 0.66rem;
+}
+
+.ledger tr.is-tampered td,
+.ledger tr.is-tampered .hash {
+    color: var(--fail);
+}
+
+.ledger .row-action {
+    text-align: right;
+}
+
+.ledger .row-action .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.68rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seat {
+        transition: none;
+    }
+}
