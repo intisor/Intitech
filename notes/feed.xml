@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>INTITECH notes</title>
+    <link>https://intitech.dev/notes/</link>
+    <description>Notes from working systems: the decision, the trade-off, and the open target.</description>
+    <language>en</language>
+    <copyright>© 2026 Abdulawwal Intisor Mawupego</copyright>
+    <lastBuildDate>Sun, 06 Dec 2026 18:00:00 +0100</lastBuildDate>
+    <atom:link href="https://intitech.dev/notes/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>A signature proves a hand, not a body</title>
+      <link>https://intitech.dev/notes/attendance-proxy.html</link>
+      <guid isPermaLink="true">https://intitech.dev/notes/attendance-proxy.html</guid>
+      <pubDate>Sun, 06 Dec 2026 18:00:00 +0100</pubDate>
+      <description>Why signed attendance sheets fail, and what a rotating session token and an append-only event log change.</description>
+    </item>
+
+    <item>
+      <title>A measurement is a place on a body</title>
+      <link>https://intitech.dev/notes/measurement-books.html</link>
+      <guid isPermaLink="true">https://intitech.dev/notes/measurement-books.html</guid>
+      <pubDate>Sun, 06 Dec 2026 18:00:00 +0100</pubDate>
+      <description>Paper measurement books fail at retrieval, not storage. The case for a device-first body rig in a tailoring shop.</description>
+    </item>
+
+    <item>
+      <title>A hash is a receipt, not a lock</title>
+      <link>https://intitech.dev/notes/hash-is-a-receipt.html</link>
+      <guid isPermaLink="true">https://intitech.dev/notes/hash-is-a-receipt.html</guid>
+      <pubDate>Sun, 06 Dec 2026 18:00:00 +0100</pubDate>
+      <description>Tamper evidence exposes an edit; it does not prevent one. What it proves, what it cannot replace, and who should hold the key.</description>
+    </item>
+  </channel>
+</rss>
