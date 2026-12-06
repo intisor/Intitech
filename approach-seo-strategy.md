@@ -69,12 +69,13 @@ Three pages, one job each. H1 is the query. A live demo above the fold. Three pr
 
 ---
 
-## The only two images allowed
+## Images: three, all with a job
 
-1. **Social preview card.** Previews can't be clicked, so an image is unavoidable. Generate it at build from one template (no design work, text varies per page).
+1. **Social preview card.** Previews can't be clicked, so an image is unavoidable. Generated at build from one template; text varies per page.
 2. **`favicon.svg`.** Vector. Stays.
+3. **A production capture, as evidence.** Only inside a case study, only with a `<figcaption>` naming the live URL and the pixel size, and only where the claim is "this exists and runs". Two do: `work/viidii.html` Fig. 02 and `work/zikfash.html` Fig. 02. They are evidence, not decoration: they are the artifact a reader would open if the link were clickable.
 
-Everything else is a control.
+Everything else is a control. If a claim can be demonstrated with a control, build the control — the proof console, the three demos and the field-note kit exist because a screenshot of a system is weaker than the system itself.
 
 Cards are generated, not drawn. `tools/social_cards.py` reads each page's own `<h1>` and its line from a `SUBS` map, renders the paper-and-ink template in headless Chrome at 1200×630, and writes `assets/og/<slug>.png`. `tools/apply-og-images.py` writes the tags. Re-run both after changing an H1; the card cannot drift from the page because the page is the source.
 
