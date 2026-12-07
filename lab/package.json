@@ -2,5 +2,8 @@
     "name": "intitech-lab",
     "private": true,
     "type": "module",
-    "description": "Deterministic engine for the Field Ledger simulation. Dev-only; not shipped as a package."
+    "scripts": {
+        "test": "node --test"
+    },
+    "description": "Deterministic engines for the lab: the Field Ledger write path and the friction engine's post-error coercion test. Dev-only; not shipped as a package."
 }
