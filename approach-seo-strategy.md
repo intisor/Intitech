@@ -1,8 +1,8 @@
-# INTITECH — Approach & SEO
+# INTITECH: Approach & SEO
 
-**Thesis.** A camel is not a cheaper unicorn. It is the system that keeps its promise when the network, the power, and the paperwork fail. Performance, security, and frictionless UX are how that promise gets proven — not a separate "premium" track.
+**Thesis.** A camel is not a cheaper unicorn. It is the system that keeps its promise when the network, the power, and the paperwork fail. Performance, security, and frictionless UX are how that promise gets proven.
 
-**Rule.** Every claim links to an artifact. No artifact, no claim — label it a target.
+**Rule.** Every claim links to an artifact. No artifact, no claim: label it a target.
 
 ---
 
@@ -75,11 +75,24 @@ Three pages, one job each. H1 is the query. A live demo above the fold. Three pr
 2. **`favicon.svg`.** Vector. Stays.
 3. **A production capture, as evidence.** Only inside a case study, only with a `<figcaption>` naming the live URL and the pixel size, and only where the claim is "this exists and runs". Two do: `work/viidii.html` Fig. 02 and `work/zikfash.html` Fig. 02. They are evidence, not decoration: they are the artifact a reader would open if the link were clickable.
 
-Everything else is a control. If a claim can be demonstrated with a control, build the control — the proof console, the three demos and the field-note kit exist because a screenshot of a system is weaker than the system itself.
+Everything else is a control. If a claim can be demonstrated with a control, build the control: the proof console, the three demos and the field-note kit exist because a screenshot of a system is weaker than the system itself.
 
 Cards are generated, not drawn. `tools/social_cards.py` reads each page's own `<h1>` and its line from a `SUBS` map, renders the paper-and-ink template in headless Chrome at 1200×630, and writes `assets/og/<slug>.png`. `tools/apply-og-images.py` writes the tags. Re-run both after changing an H1; the card cannot drift from the page because the page is the source.
 
 What a card may show: the wordmark, the page's H1, one consequence line, the URL. No screenshot, no stock photo, no illustration of a product that does not exist. The H1 is the claim; the footer line is the consequence.
+
+---
+
+## Friction instrumentation
+
+**2026-12-07.** One primitive shipped as an artifact, not a claim: post-error coercion detection in `lab/friction-engine.js`, with 16 assertions and a measured 877 bytes minified and gzipped. It stays inert until a field rejects an answer, because the rejection is the only thing that separates a legitimate `"5000"` from a surrendered `"0000"`.
+
+- **Doctrine:** `approach/human-fault-tolerance.md`: three invariants: nothing leaves the device in v1, the sensor has zero write authority, keystrokes are counted and never captured.
+- **Contract:** `lab/friction-engine.md`: call-site guards, the 20-session precision/recall plan, and a 30-day deletion criterion.
+- **Lab 02:** shipped at `/lab/friction/`: one field, one readout, one verdict. No oscilloscope, no trace plot, no second control. Lighthouse 100 on accessibility, best practices and SEO.
+- **Privacy:** `privacy.html` now states that `/lab/` demos compute in memory and send nothing. That is a property of the engine, asserted in `lab/friction-engine.test.mjs`, not a promise in prose.
+
+The remaining five primitives (efficiency, interruption separation, cumulative charge, self-calibration, environmental-noise filtering) stay labelled targets until real sessions exist.
 
 ---
 
@@ -104,13 +117,17 @@ Before shipping any page, ask:
 
 ## Shipped
 
-- **2026-12-06** — Case-study titles and H1s rewritten problem-first on all eight pages. Sitemap `lastmod` bumped.
-- **2026-12-06** — Three commercial pages with clickable demos: `/paperless/attendance.html`, `/paperless/tailoring.html`, `/paperless/records.html`. Linked from `/paperless.html`, listed in the sitemap, each with `Service`, `FAQPage` and `BreadcrumbList` schema.
-- **2026-12-06** — NAP fixed site-wide: Akure, not Lagos.
-- **2026-12-06** — `/proof/` console shipped: Throttle, Steal, Tamper on one page, plus a live page-weight reading from the Performance API. Linked in every footer, from the homepage failure section and from `/paperless.html`.
-- **2026-12-06** — Field-note kit at `/field-notes/kit.html`: six fields, a live sheet in the published note format, device-local draft, print as export. Linked from `/field-notes/` and the sitemap. FN-02–05 stay reserved for consented material — no invented scenes.
-- **2026-12-06** — Dead blog link fixed: `blogs.intitech.dev` does not resolve and has no Wayback snapshots, so 40 nav and footer “Notes” links were repointed off the dead host.
-- **2026-12-06** — `/notes/` shipped with three posts drawn from working systems: attendance proxies, tailoring measurement records, tamper evidence. Each links to its demo and case study, carries `BlogPosting` + `BreadcrumbList`, and is listed in `/notes/feed.xml`. Nav and footer “Notes” links now point to `/notes/`; `/field-notes/` stays the method surface.
-- **2026-12-06** — Accessibility: bare `div` with `aria-label` replaced by `role="group"` on the proof console and ChatLasso ticker; all new pages score 100 on Lighthouse accessibility, best practices and SEO.
-- **2026-12-06** — Social cards: 24 pages now carry a generated 1200×630 `og:image` with `summary_large_image`, dimensions and alt text. Cards are rendered from each page's own H1 (`tools/social_cards.py`) and the tags written by `tools/apply-og-images.py`, so they cannot drift. 828 KB total, about 34 KB each.
+- **2026-12-06** · Case-study titles and H1s rewritten problem-first on all eight pages. Sitemap `lastmod` bumped.
+- **2026-12-06** · Three commercial pages with clickable demos: `/paperless/attendance.html`, `/paperless/tailoring.html`, `/paperless/records.html`. Linked from `/paperless.html`, listed in the sitemap, each with `Service`, `FAQPage` and `BreadcrumbList` schema.
+- **2026-12-06** · NAP fixed site-wide: Akure, not Lagos.
+- **2026-12-06** · `/proof/` console shipped: Throttle, Steal, Tamper on one page, plus a live page-weight reading from the Performance API. Linked in every footer, from the homepage failure section and from `/paperless.html`.
+- **2026-12-06** · Field-note kit at `/field-notes/kit.html`: six fields, a live sheet in the published note format, device-local draft, print as export. Linked from `/field-notes/` and the sitemap. FN-02–05 stay reserved for consented material: no invented scenes.
+- **2026-12-06** · Dead blog link fixed: `blogs.intitech.dev` does not resolve and has no Wayback snapshots, so 40 nav and footer “Notes” links were repointed off the dead host.
+- **2026-12-06** · `/notes/` shipped with three posts drawn from working systems: attendance proxies, tailoring measurement records, tamper evidence. Each links to its demo and case study, carries `BlogPosting` + `BreadcrumbList`, and is listed in `/notes/feed.xml`. Nav and footer “Notes” links now point to `/notes/`; `/field-notes/` stays the method surface.
+- **2026-12-06** · Accessibility: bare `div` with `aria-label` replaced by `role="group"` on the proof console and ChatLasso ticker; all new pages score 100 on Lighthouse accessibility, best practices and SEO.
+- **2026-12-06** · Social cards: 24 pages now carry a generated 1200×630 `og:image` with `summary_large_image`, dimensions and alt text. Cards are rendered from each page's own H1 (`tools/social_cards.py`) and the tags written by `tools/apply-og-images.py`, so they cannot drift. 828 KB total, about 34 KB each.
+- **2026-12-07** · Friction engine v1: post-error coercion detection with 16 assertions, 1,677 B minified and 877 B gzipped, zero dependencies. Doctrine split into `approach/human-fault-tolerance.md` and `lab/friction-engine.md`. `privacy.html` now names the lab demos as local-only.
+- **2026-12-07** · Lab 02 shipped at `/lab/friction/`: one amount field wired to the real engine, with a readout that shows entropy, step, length and rejection count. Linked from `/lab/`, listed in the sitemap, card at `assets/og/lab-friction.png`. Lighthouse 100/100/100; no request is made by the demo.
+- **2026-12-07** · Copy and navigation pass: one anchor ("I build software that survives the real world."), one tagline ("Software that survives the real world."), first person on the pitch pages, every em dash removed from the HTML. Primary nav cut from six items to four; footer cut from fourteen links to eleven. All 26 portfolio pages load with no console errors, no em dashes and a consistent `· INTITECH` title suffix.
+- **2026-12-07** · Paperless page rebuilt as a sales page: origin story in the hero, price ranges (free audit, builds from ₦50,000, care from ₦10,000/month), a "what is already running" proof block linking ZikFash, VIIDII and the friction lab, and a WhatsApp audit CTA. Added `outreach/` with the WhatsApp scripts, a printable A5 flyer and a local leads sheet.
 
