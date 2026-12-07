@@ -1,3 +1,6 @@
 # Python bytecode from tools/
 __pycache__/
 *.pyc
+
+# Outreach lead data stays local
+outreach/leads.csv
