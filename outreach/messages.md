@@ -22,7 +22,7 @@ Let them talk. Do not pitch until they finish.
 
 If they ask what it costs:
 
-> The audit is free. A single process build starts at ₦50,000, and I confirm the exact figure after I see the process.
+> The audit is free. A single process build starts at ₦100,000, and I confirm the exact figure after I see the process.
 
 ## Clinics and pharmacies
 
@@ -58,11 +58,11 @@ Then stop. Do not send a third follow-up.
 
 **"How much?"**
 
-> The audit is free. A single process build starts at ₦50,000, and most land between ₦50,000 and ₦250,000. I confirm the number in writing before any work starts.
+> The audit is free. A single process build starts at ₦100,000, and most land between ₦100,000 and ₦350,000. I confirm the number in writing before any work starts.
 
 **"Can you do it for free?"**
 
-> I do one discounted pilot each month at ₦40,000, half at the start and half at handover. Free work does not survive contact with a real deadline.
+> I do one discounted pilot each month at ₦80,000, half at the start and half at handover. Free work does not survive contact with a real deadline.
 
 **"Send a proposal."**
 

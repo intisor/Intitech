@@ -40,8 +40,11 @@ Offer the pilot: one process, one location, half now and half at handover. After
 ## What to send
 
 - `messages.md` has the WhatsApp and walk-in scripts, follow-ups, and answers to the common objections.
+- `dm-campaign.md` is the December plan for 2,000 connection DMs, with the scripts and daily quotas.
+- `github-profile.md` is the GitHub audit, the ready-to-paste bio, the pinned repos and the profile README.
 - `flyer.html` is a one-page A5 flyer. Open it in a browser, print to PDF, send it on WhatsApp or print twenty copies.
 - `leads.csv` is your working list. It is gitignored so phone numbers never reach GitHub.
+- `dm-tracker.csv` is the DM log. It is gitignored too.
 
 ## What not to do
 
@@ -55,6 +58,6 @@ Offer the pilot: one process, one location, half now and half at handover. After
 
 Use this when they hesitate on price:
 
-> Start with one process for ₦40,000. Half at the start and half at handover. If it is not saving your staff time after two weeks, I will stop and you keep the export.
+> Start with one process for ₦80,000. Half at the start and half at handover. If it is not saving your staff time after two weeks, I will stop and you keep the export.
 
 That is a real discount, a real deadline, and a real exit. It is easier to say yes to than a blank quote.
