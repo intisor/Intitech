@@ -4,3 +4,4 @@ __pycache__/
 
 # Outreach lead data stays local
 outreach/leads.csv
+outreach/dm-tracker.csv
