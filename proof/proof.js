@@ -66,7 +66,7 @@
 
         countOut.textContent = String(records.length);
         queueOut.textContent = String(queued());
-        timeOut.textContent = lastWrite ? lastWrite + ' ms' : '—';
+        timeOut.textContent = lastWrite ? lastWrite + ' ms' : '--';
         syncBtn.disabled = queued() === 0;
     }
 
@@ -224,7 +224,7 @@
         mNodes.textContent = String(document.getElementsByTagName('*').length);
         mTtfb.textContent = nav && nav.responseStart > 0
             ? Math.round(nav.responseStart - nav.startTime) + ' ms'
-            : '—';
+            : '--';
 
         mNote.textContent = 'Measured in this browser at ' + new Date().toLocaleTimeString() +
             '. Cache-aware; numbers move with connection and cache.';

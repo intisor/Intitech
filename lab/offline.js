@@ -462,7 +462,7 @@ function step() {
         drillRunning = false;
         const counters = state.counters;
         setStatus(
-            `Drill complete — ${pad(counters.written)} written, ${pad(counters.acked)} acked, ` +
+            `Drill complete. ${pad(counters.written)} written, ${pad(counters.acked)} acked, ` +
                 `${pad(counters.duplicates)} duplicate ignored, ${pad(counters.conflicts)} conflicts, ` +
                 `${pad(counters.lost)} lost. Same seed, same result.`
         );
@@ -472,7 +472,7 @@ function step() {
 
     if (!drillRunning && wasPending > 0 && pendingCount(state) === 0) {
         setStatus(
-            `Queue drained — ${pad(state.counters.acked)} acked, ` +
+            `Queue drained. ${pad(state.counters.acked)} acked, ` +
                 `${pad(state.counters.duplicates)} duplicate ignored, ${pad(state.counters.lost)} lost.`
         );
     }

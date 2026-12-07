@@ -942,7 +942,7 @@ h3 {
 }
 
 .checklist li::before {
-    content: "—";
+    content: "·";
     position: absolute;
     left: 0;
     top: 0.7rem;
@@ -1336,7 +1336,7 @@ h3 {
 }
 
 .prose ul li::before {
-    content: "—";
+    content: "·";
     position: absolute;
     left: 0;
     color: var(--faint);
@@ -1660,6 +1660,23 @@ h3 {
     color: var(--muted);
 }
 
+.offer-price {
+    display: block;
+    margin: 0.15rem 0 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+}
+
+.availability-note {
+    margin-top: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
 .faq details {
     border-bottom: 1px solid var(--rule);
 }
@@ -1759,7 +1776,7 @@ h3 {
 }
 
 .legal li::before {
-    content: "—";
+    content: "·";
     position: absolute;
     left: 0;
     color: var(--faint);
@@ -2839,6 +2856,42 @@ h3 {
     display: none;
 }
 
+/* Friction sensor (Lab 02) */
+.friction-form {
+    padding: 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.friction-hint {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.friction-input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding: 0.46rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    background: #fff;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.friction-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.sim[data-verdict="COERCED"] .sim-status,
+.sim[data-verdict="COERCED"] #verdict-code,
+.sim[data-verdict="COERCED"] .sim-status::before {
+    color: var(--fail);
+}
+
 .sim-columns {
     display: grid;
 }
@@ -3221,7 +3274,7 @@ h3 {
 }
 
 .lab-note li::before {
-    content: "—";
+    content: "·";
     position: absolute;
     left: 0;
     color: var(--faint);

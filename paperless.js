@@ -121,7 +121,7 @@
 
     function summaryOf(result) {
         return (
-            'Paperless estimate — ' +
+            'Paperless estimate: ' +
             result.count +
             ' per day, ' +
             result.config.label +

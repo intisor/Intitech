@@ -42,7 +42,7 @@
             attPresent.textContent = String(present);
             attVerified.textContent = String(attMode === 'live' ? present : 0);
             attTime.textContent = present === 0
-                ? '—'
+                ? 'n/a'
                 : attMode === 'paper'
                     ? '25 min'
                     : Math.max(1, Math.round(present * 0.5)) + 's';

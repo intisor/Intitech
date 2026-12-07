@@ -47,7 +47,7 @@
                 hour12: false
             });
         } catch (error) {
-            clock.textContent = '—';
+            clock.textContent = '--:--';
             return;
         }
 

@@ -4,12 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Privacy — INTITECH</title>
+    <title>Privacy · INTITECH</title>
     <meta name="description" content="How INTITECH and the ChatLasso extension handle data: no telemetry, no analytics, no tracking cookies.">
     <link rel="canonical" href="https://intitech.dev/privacy.html">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
     <meta name="robots" content="index,follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="INTITECH">
+    <meta property="og:title" content="Privacy · INTITECH">
+    <meta property="og:description" content="How INTITECH and the ChatLasso extension handle data: no telemetry, no analytics, no tracking cookies.">
+    <meta property="og:url" content="https://intitech.dev/privacy.html">
+    <meta property="og:image" content="https://intitech.dev/assets/og/home.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="INTITECH · Privacy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@intitechdev">
+    <meta name="twitter:title" content="Privacy · INTITECH">
+    <meta name="twitter:description" content="No telemetry, no analytics, no tracking cookies. What the lab demos do and do not collect.">
+    <meta name="twitter:image" content="https://intitech.dev/assets/og/home.png">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +54,8 @@
             <nav class="site-nav" id="site-nav" aria-label="Primary">
                 <a href="work/index.html">Systems</a>
                 <a href="paperless.html">Paperless</a>
-                <a href="approach/index.html">Approach</a>
-                <a href="index.html#about">About</a>
-                <a class="nav-cta" href="index.html">Home</a>
+                <a href="notes/">Notes</a>
+                <a class="nav-cta" href="paperless.html#audit">Work with me</a>
             </nav>
         </div>
     </header>
@@ -48,7 +63,7 @@
     <main id="main" class="wrap">
         <article class="legal">
             <h1>Privacy</h1>
-            <p class="legal-updated">Last updated: 26 November 2026</p>
+            <p class="legal-updated">Last updated: 7 December 2026</p>
 
             <p>
                 Short version: this site does not track you, and ChatLasso does not send your conversations
@@ -66,6 +81,15 @@
             <p>
                 The time in the footer is calculated inside your browser from your own system clock and the
                 Africa/Lagos timezone. It sends no request, sets no cookie and is not sent anywhere.
+            </p>
+
+            <h2>Lab demos</h2>
+            <p>
+                The interactive demos under <a href="lab/index.html">/lab/</a> run entirely in your browser.
+                Where a demo measures interaction (for example, the friction engine deciding whether an answer
+                was corrected or forced past a validation error), it counts characters and computes a score in
+                memory. It does not record what you type. It sets no cookie, and nothing it computes leaves the
+                device. Close the tab and it is gone.
             </p>
 
             <h2>ChatLasso extension</h2>

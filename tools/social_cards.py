@@ -52,6 +52,7 @@ SUBS = {
     "field-notes/index.html": "What paper records actually do, observed on site.",
     "field-notes/kit.html": "Six fields. One sheet. Print is the export.",
     "lab/index.html": "Small experiments that survive a dead network.",
+    "lab/friction/index.html": "A rejected field, and the value typed to escape it.",
     "notes/index.html": "The decision, the trade-off, and the open target.",
     "notes/attendance-proxy.html": "The proxy problem, and what a rotating token changes.",
     "notes/measurement-books.html": "Retrieval under pressure, with fabric on the table.",

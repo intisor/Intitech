@@ -396,7 +396,7 @@
 
         steps.push({
             title: 'Start at the record, not the screen.',
-            body: 'Model ' + config.record + ' first. One screen, one action, only the fields the paper had — ' +
+            body: 'Model ' + config.record + ' first. One screen, one action, only the fields the paper had, ' +
                 'everything else is a report.'
         });
 
@@ -476,7 +476,7 @@
         var config = current.config;
         var lines = [];
 
-        lines.push('Approach brief — ' + config.label);
+        lines.push('Approach brief: ' + config.label);
         lines.push('Constraints: ' + (current.list.length ? current.list.map(function (key) {
             return LABEL[key];
         }).join('; ') : 'none selected'));
@@ -616,7 +616,7 @@
         }
 
         navigator.clipboard.writeText(payload).then(function () {
-            STATUS.textContent = 'Brief copied — constraints, path and build order.';
+            STATUS.textContent = 'Brief copied. Constraints, path and build order.';
         }, fallback);
     });
 
