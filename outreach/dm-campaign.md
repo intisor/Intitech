@@ -56,7 +56,7 @@ Keep the first message under four lines. One specific detail, one sentence about
 
 ### B2, recruiter
 
-> Hi [Name]. I am a .NET and Blazor engineer in Akure, WAT. I build offline-first systems with SQLite and sync queues. I am open to remote junior or mid-level roles from January. Portfolio: https://intitech.dev/work/. GitHub: https://github.com/intisor.
+> Hi [Name]. I am a .NET and Blazor engineer in Akure, WAT. I build offline-first systems with SQLite and sync queues. I am open to remote junior roles now, anywhere with a few hours of overlap. Portfolio: https://intitech.dev/work/. CV: https://intitech.dev/cv/. GitHub: https://github.com/intisor.
 
 ### C1, general connection
 

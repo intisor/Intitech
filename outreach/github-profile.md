@@ -21,9 +21,11 @@ You do not need to make the production code public. You need the profile to poin
 
 Paste this:
 
-> I build offline-first .NET and Blazor systems for paper records. Akure, Nigeria. intitech.dev
+> .NET developer in Akure, Nigeria. I build offline-first systems. Open to remote junior roles. intitech.dev
 
-It names the stack, the specialty, the place and the site. The current bio reads like a 2022 CV headline.
+It names the stack, the level, the place and the site. The current bio reads like a 2022 CV headline.
+
+The `gh` token on this machine does not have the `user` scope, so the bio has to be pasted by hand. GitHub Settings, then Profile.
 
 ## 2. Pin six repos
 
@@ -36,27 +38,20 @@ Pin these in this order:
 5. `smallurl` · a complete C# web app
 6. `MultiThread` · C# fundamentals
 
-If you want a seventh, use `politeness` or `logical-day`. They are small, sharp and zero-dependency.
+Pinning has no API, so this is also a manual step in the browser. If you want a seventh, use `politeness` or `logical-day`. They are small, sharp and zero-dependency.
 
-## 3. Write the profile README
+## 3. The profile README
 
-Paste this into `intisor/intisor/README.md`:
+`github-readme.md` holds the current version, and it is already published at `github.com/intisor`. Push future edits to `intisor/intisor/README.md` from the repo or with:
 
-```md
-# Abdulawwal Intisor
-
-I build offline-first systems for places where the network, the power and the paperwork all fail.
-
-- **ZikFash** · measurement book for tailors. Live at [zikfash.com](https://zikfash.com)
-- **VIIDII** · attendance for a 400-student lecture hall. Live at [viidii.app](https://viidii.app)
-- **INTITECH** · case studies and the paperless offer at [intitech.dev](https://intitech.dev)
-
-**Stack:** C# / .NET, Blazor WASM, ASP.NET Core, SQLite (WAL), SignalR, TypeScript.
-
-I write about the trade-offs at [intitech.dev/notes](https://intitech.dev/notes/).
-
-Based in Akure, Nigeria (WAT, UTC+1). Open to remote .NET work and local paperless builds.
+```bash
+gh api repos/intisor/intisor/contents/README.md -X PUT \
+  -f message="Update the profile README" \
+  -f content="$(base64 -w0 outreach/github-readme.md)" \
+  -f sha="$(gh api repos/intisor/intisor/contents/README.md --jq .sha)"
 ```
+
+The README leads with the remote junior role, then proves it with two live products and six small open source tools. Do not lead with the client offer there. A recruiter is not your buyer.
 
 ## 4. Fix the public descriptions
 

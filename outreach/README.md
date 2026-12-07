@@ -42,6 +42,7 @@ Offer the pilot: one process, one location, half now and half at handover. After
 - `messages.md` has the WhatsApp and walk-in scripts, follow-ups, and answers to the common objections.
 - `dm-campaign.md` is the December plan for 2,000 connection DMs, with the scripts and daily quotas.
 - `github-profile.md` is the GitHub audit, the ready-to-paste bio, the pinned repos and the profile README.
+- `github-readme.md` is the current profile README. It is already published at github.com/intisor.
 - `job-search.md` is the local and remote job track, with the application kit, targets and interview prep.
 - `flyer.html` is a one-page A5 flyer. Open it in a browser, print to PDF, send it on WhatsApp or print twenty copies.
 - `leads.csv` is your working list. It is gitignored so phone numbers never reach GitHub.
