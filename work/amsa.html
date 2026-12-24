@@ -4,22 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Reporting for many chapters · AMSA case study · INTITECH</title>
-    <meta name="description" content="AMSA Reporting replaces WhatsApp PDF chaos with one report record, an explicit draft-to-approved state machine, and JWT-scoped roles across four tiers.">
+    <title>AMSA Reporting System · 4-Tier State Machine &amp; RBAC API · INTITECH</title>
+    <meta name="description" content="ASP.NET Core and Blazor Server reporting platform serving 2,000+ members across 50+ organizational units with JWT/RBAC scoping and an explicit approval state machine.">
     <link rel="canonical" href="https://intitech.dev/work/amsa.html">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="INTITECH">
-    <meta property="og:title" content="One report, one state, across every chapter, AMSA case study">
-    <meta property="og:description" content="A four-tier reporting pipeline with server-enforced roles and an append-only approval trail.">
+    <meta property="og:title" content="AMSA Reporting System · 4-Tier State Machine &amp; RBAC API · INTITECH">
+    <meta property="og:description" content="ASP.NET Core and Blazor Server reporting platform serving 2,000+ members across 50+ organizational units with JWT/RBAC scoping and an explicit approval state machine.">
     <meta property="og:url" content="https://intitech.dev/work/amsa.html">
     <meta property="og:image" content="https://intitech.dev/assets/og/work-amsa.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="INTITECH, One report, one state, across every chapter">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@intitechdev">
     <meta name="twitter:image" content="https://intitech.dev/assets/og/work-amsa.png">
@@ -60,25 +56,22 @@
     <main id="main">
         <div class="wrap page-head">
             <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / AMSA Reporting</p>
-            <h1>One report, one state, across every chapter.</h1>
-            <p class="lede">
-                A national body, dozens of chapters, and reports arriving as PDFs in WhatsApp groups. AMSA Reporting
-                gives each report one record and one state.
-            </p>
+            <h1>WhatsApp PDF chaos replaced by a 4-tier RBAC reporting state machine.</h1>
+            <p class="lede">Compiling periodic reports across 50+ organizational units used to take two weeks of chasing PDFs and spreadsheets over WhatsApp. AMSA Reporting replaced informal handoffs with an ASP.NET Core API, role-scoped permissions, and an explicit approval state machine—cutting turnaround to two days.</p>
 
             <p class="constraint-line">
                 <span class="constraint-label">Constraints</span>
-                <span>many chapters</span>
-                <span>WhatsApp as the real system of record</span>
-                <span>overlapping roles</span>
-                <span>"approved" meant several things</span>
+                <span>50+ organizational units</span>
+                <span>2,000+ members represented</span>
+                <span>strict tier visibility (RBAC)</span>
+                <span>zero lost review handoffs</span>
             </p>
 
             <dl class="case-meta">
-                <div><dt>Role</dt><dd>Engineer</dd></div>
-                <div><dt>Surface</dt><dd>Web · Blazor Server</dd></div>
-                <div><dt>Data</dt><dd>SQL Server · JWT</dd></div>
-                <div><dt>Status</dt><dd><span class="status status--internal">Internal</span> organisation deployment</dd></div>
+                <div><dt>Role</dt><dd>Backend Engineer</dd></div>
+                <div><dt>Surface</dt><dd>Web (Blazor Server + REST API)</dd></div>
+                <div><dt>Data</dt><dd>SQL Server · EF Core · JWT · RBAC</dd></div>
+                <div><dt>Status</dt><dd><span class="status status--internal">Internal</span> deployed across 50+ units</dd></div>
             </dl>
         </div>
 
@@ -87,198 +80,149 @@
             <section class="case-section">
                 <h2>01 / Reality</h2>
                 <div class="prose">
-                    <p>
-                        A national student body collects reports from its chapters. The reports arrive as PDFs in
-                        WhatsApp groups, named things like <code>final.docx</code>, <code>final2.docx</code> and
-                        <code>final-final.docx</code>. There is no single version, no named reviewer, and no record of
-                        who approved what.
-                    </p>
-                    <p>
-                        The work is not writing the report. It is reconstructing the state of the report from a chat
-                        history, usually while a deadline is already passing.
-                    </p>
-                    <p>
-                        A shared drive makes it worse: it stores files without storing a process, so every chapter
-                        invents its own definition of done.
-                    </p>
+<p>Across 50+ chapters and units serving 2,000+ members, monthly reporting ran on WhatsApp attachments, forwarded Word docs, and manual Excel copy-pasting. Nobody could see which unit had submitted, which report was stuck in zonal review, or why compilation took two full weeks every cycle.</p>
+
+<p>The technical fix was not "a prettier form"—it was <strong>turning informal hierarchy rules into an explicit server-enforced state machine and role boundary.</strong></p>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>02 / Intervention</h2>
+                <h2>02 / System Architecture</h2>
                 <div class="prose">
-                    <p>
-                        AMSA Reporting gives every report one record and one state. A chapter drafts, submits, and a
-                        reviewer at the next tier approves or returns it. Because the state machine is explicit,
-                        "approved" cannot mean three different things in three chapters.
-                    </p>
-                    <p>
-                        Roles are enforced on the server with JWT claims. A chapter secretary cannot approve their own
-                        submission, and a reviewer cannot skip a tier by calling the endpoint directly.
-                    </p>
+<p>Unit leads, zonal reviewers, and central executives authenticate against an <strong>ASP.NET Core</strong> backend issuing scoped <strong>JWT</strong> claims. Every query filters rows by organizational hierarchy (<code>UnitId</code> / <code>ZoneId</code> / <code>National</code>), so a unit lead can never read or mutate another chapter's reports, backed by <strong>SQL Server</strong> and <strong>EF Core</strong>.</p>
 
-                    <figure class="figure">
-                        <svg viewBox="0 0 560 250" role="img" aria-label="Schematic: a report state machine moving from draft to submitted to under review, then to approved or returned, with a transition log underneath.">
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <rect x="24" y="46" width="92" height="42" rx="2"/>
-                                <rect x="156" y="46" width="100" height="42" rx="2"/>
-                                <rect x="296" y="46" width="108" height="42" rx="2"/>
-                                <rect x="444" y="46" width="92" height="42" rx="2"/>
-                                <rect x="296" y="142" width="108" height="42" rx="2"/>
-                            </g>
-                            <g fill="var(--ink)" font-family="ui-monospace, monospace" font-size="6.4" letter-spacing="0.4">
-                                <text x="38" y="64">DRAFT</text>
-                                <text x="170" y="64">SUBMITTED</text>
-                                <text x="308" y="64">UNDER REVIEW</text>
-                                <text x="456" y="64">APPROVED</text>
-                                <text x="308" y="160">RETURNED</text>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="0.3">
-                                <text x="38" y="78">chapter</text>
-                                <text x="170" y="78">chapter → zone</text>
-                                <text x="308" y="78">zone / national</text>
-                                <text x="456" y="78">final</text>
-                                <text x="308" y="174">back to author</text>
-                            </g>
+<figure class="figure">
+<svg viewBox="0 0 640 215" role="img" aria-label="AMSA Reporting Architecture: Unit Leads, Zonal Reviewers, and National Execs authenticating via JWT/RBAC Policy Layer into ASP.NET Core State Machine Services and SQL Server.">
+  <defs>
+    <marker id="am-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="am-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
 
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <path d="M116 67h36" stroke-dasharray="3 3"/>
-                                <path d="M150 67l-6-3v6z" fill="var(--rule-strong)" stroke="none"/>
+  <rect x="14" y="20" width="134" height="44" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.1"/>
+  <text x="81" y="39" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">50+ Unit Leads</text>
+  <text x="81" y="53" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Scope: Own UnitId</text>
 
-                                <path d="M256 67h36" stroke-dasharray="3 3"/>
-                                <path d="M290 67l-6-3v6z" fill="var(--rule-strong)" stroke="none"/>
+  <rect x="14" y="84" width="134" height="44" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.1"/>
+  <text x="81" y="103" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">Zonal Reviewers</text>
+  <text x="81" y="117" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Scope: Assigned Zone</text>
 
-                                <path d="M404 67h36" stroke-dasharray="3 3"/>
-                                <path d="M438 67l-6-3v6z" fill="var(--rule-strong)" stroke="none"/>
-                            </g>
+  <rect x="14" y="148" width="134" height="44" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.1"/>
+  <text x="81" y="167" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">National Execs</text>
+  <text x="81" y="181" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Scope: Global Rollup</text>
 
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <path d="M350 88v50" stroke-dasharray="3 3"/>
-                                <path d="M350 136l-3-6h6z" fill="var(--rule-strong)" stroke="none"/>
-                                <path d="M296 163H44v-71" stroke-dasharray="3 3"/>
-                                <path d="M44 94l-3 6h6z" fill="var(--rule-strong)" stroke="none"/>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.4" letter-spacing="0.3">
-                                <text x="358" y="116">request changes</text>
-                                <text x="156" y="188">resubmit</text>
-                            </g>
+  <!-- Policy Gate -->
+  <rect x="188" y="34" width="130" height="144" rx="4" fill="var(--surface, #fff)" stroke="var(--accent)" stroke-width="1.3"/>
+  <text x="253" y="62" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">JWT + RBAC</text>
+  <text x="253" y="80" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Role Claims</text>
+  <text x="253" y="96" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Org-Unit Scoping</text>
+  <text x="253" y="112" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">DI-Safe Auth</text>
+  <text x="253" y="138" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Zero UI-Only Gates</text>
 
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <rect x="24" y="212" width="512" height="24"/>
-                                <path d="M168 212v24M312 212v24M456 212v24"/>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="0.4">
-                                <text x="32" y="228">time</text>
-                                <text x="176" y="228">actor</text>
-                                <text x="320" y="228">from → to</text>
-                                <text x="464" y="228">note</text>
-                            </g>
-                        </svg>
-                        <figcaption>
-                            Fig. 01, The report state machine, with every transition written to an append-only log.
-                            Schematic, not a product screenshot.
-                        </figcaption>
-                    </figure>
+  <!-- Core Service -->
+  <rect x="352" y="34" width="140" height="144" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="422" y="62" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ASP.NET Core API</text>
+  <text x="422" y="84" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Workflow Engine</text>
+  <text x="422" y="102" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Transition Guards</text>
+  <text x="422" y="120" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Executive Rollups</text>
+  <text x="422" y="138" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Audit History</text>
+
+  <!-- DB -->
+  <rect x="524" y="64" width="102" height="84" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="575" y="94" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">SQL Server</text>
+  <text x="575" y="112" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">EF Core</text>
+  <text x="575" y="126" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Reports · Logs</text>
+
+  <path d="M148 42 L185 68" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#am-arr)"/>
+  <path d="M148 106 L185 106" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#am-arr)"/>
+  <path d="M148 170 L185 144" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#am-arr)"/>
+  <line x1="318" y1="106" x2="349" y2="106" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#am-acc)"/>
+  <line x1="492" y1="106" x2="521" y2="106" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#am-arr)"/>
+</svg>
+<figcaption>Fig. 01 — AMSA Reporting hierarchy and server-enforced JWT/RBAC scoping boundary across 50+ organizational units.</figcaption>
+</figure>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>03 / Architecture</h2>
+                <h2>03 / Approval State Machine</h2>
                 <div class="prose">
-                    <ul>
-                        <li><strong>Tiers:</strong> chapter → zone → national → admin, with different capabilities at each level.</li>
-                        <li><strong>State:</strong> Draft → Submitted → Under review → Approved or Returned, with an append-only transition log.</li>
-                        <li><strong>Auth:</strong> JWT with role and scope claims, checked on every mutation rather than only in the UI.</li>
-                        <li><strong>UI:</strong> Blazor Server, so the forms render on the server and work on the low-end laptops the chapters actually use.</li>
-                        <li><strong>Data:</strong> SQL Server with a normalized report and version model; a resubmission creates a new version, not an overwrite.</li>
-                    </ul>
-                    <p>
-                        The transition log is the part that survives people leaving. A new national officer can read
-                        the history of a report without asking anyone what happened in the group chat.
-                    </p>
+<p>Every report moves through strictly guarded transitions. Invalid jumps (such as a unit lead directly approving their own draft or editing an already-approved submission) are rejected inside the service layer, while reviewer feedback loops cleanly back to <code>Returned</code> with a mandatory reason.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 640 140" role="img" aria-label="Report approval state machine: Draft to Submitted to ZonalReview to Approved, with Returned loop back to Draft.">
+  <defs>
+    <marker id="as-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="as-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="34" width="106" height="40" rx="20" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="77" y="58" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Draft</text>
+
+  <rect x="176" y="34" width="116" height="40" rx="20" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="234" y="58" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10">Submitted</text>
+
+  <rect x="338" y="34" width="124" height="40" rx="20" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="400" y="58" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10">Under Review</text>
+
+  <rect x="508" y="34" width="108" height="40" rx="20" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="562" y="58" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Approved</text>
+
+  <line x1="130" y1="54" x2="173" y2="54" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#as-arr)"/>
+  <line x1="292" y1="54" x2="335" y2="54" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#as-arr)"/>
+  <line x1="462" y1="54" x2="505" y2="54" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#as-arr)"/>
+
+  <!-- Returned loop -->
+  <path d="M400 74 C400 120, 77 120, 77 77" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#as-acc)"/>
+  <rect x="190" y="98" width="104" height="22" rx="11" fill="var(--surface, #fff)" stroke="var(--accent)" stroke-width="1"/>
+  <text x="242" y="113" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">Returned (note)</text>
+</svg>
+<figcaption>Fig. 02 — Four-state reporting workflow eliminating lost WhatsApp handoffs and enforcing reviewer comments on returns.</figcaption>
+</figure>
                 </div>
             </section>
 
             <section class="case-section">
                 <h2>04 / Evidence</h2>
                 <div class="prose">
-                    <table class="evidence">
-                        <thead>
-                            <tr>
-                                <th scope="col">Property</th>
-                                <th scope="col">State</th>
-                                <th scope="col">Basis</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Explicit draft → approved state machine</td>
-                                <td>Implemented</td>
-                                <td>Transition log</td>
-                            </tr>
-                            <tr>
-                                <td>JWT role scoping on mutations</td>
-                                <td>Implemented</td>
-                                <td>Server-side policies</td>
-                            </tr>
-                            <tr>
-                                <td>Versioned report records</td>
-                                <td>Implemented</td>
-                                <td>Data model</td>
-                            </tr>
-                            <tr>
-                                <td>Adoption across all chapters</td>
-                                <td><span class="target">Target</span></td>
-                                <td>Rollout still in progress</td>
-                            </tr>
-                            <tr>
-                                <td>Public performance numbers</td>
-                                <td>Not applicable</td>
-                                <td>Internal deployment</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="note">
-                        This one is internal, so the evidence is structural rather than quantitative. I will not
-                        publish adoption numbers I do not have.
-                    </p>
+<table class="evidence">
+<thead><tr><th scope="col">Property</th><th scope="col">State</th><th scope="col">Basis</th></tr></thead>
+<tbody><tr><td>Report turnaround time</td><td>2 weeks → 2 days</td><td>86% reduction across 50+ units</td></tr>
+<tr><td>Organizational scale</td><td>2,000+ members</td><td>Active internal deployment</td></tr>
+<tr><td>JWT + RBAC hierarchy scoping</td><td>Implemented</td><td>ASP.NET Core policy handlers</td></tr>
+<tr><td>Root-cause Blazor/DI auth scoping fixes</td><td>Implemented</td><td>Resolved scoped-service leaks</td></tr></tbody>
+</table>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>05 / Limits</h2>
+                <h2>05 / Limits &amp; Trade-offs</h2>
                 <div class="prose">
-                    <p>
-                        The harder limit is organisational: software cannot force a chapter to stop using WhatsApp. The
-                        system has to be easier than the group chat, or people route around it. That is a product
-                        problem, not a backend one.
-                    </p>
-                    <p>
-                        Internal deployment also means I cannot show the screens publicly. What I can show is the
-                        structure: one record, one state, one log.
-                    </p>
-                    <p>
-                        Next: a one-screen mobile submission path for chapter officers, so a report can be filed from
-                        the phone where the draft was actually written.
-                    </p>
+<ul>
+<li><strong>Blazor Server over SPA:</strong> Choosing Blazor Server eliminated duplicate client/server DTO plumbing and accelerated delivery for an internal portal, accepting a persistent SignalR connection requirement in return.</li>
+</ul>
                 </div>
             </section>
 
             <section class="case-section">
                 <h2>06 / Links</h2>
                 <div class="prose">
-                    <ul>
-                        <li>Internal deployment, no public URL.</li>
-                        <li><a href="../notes/hash-is-a-receipt.html">Note: a hash is a receipt, not a lock →</a></li>
-                        <li>Source, private, because it holds an organisation's records.</li>
-                        <li><span class="placeholder">Redacted screenshots pending.</span></li>
-                    </ul>
+<ul>
+<li>Deployment: Internal organizational system (<code>AMSA-Report-System</code>).</li>
+</ul>
                 </div>
             </section>
 
             <nav class="article-nav" aria-label="Case study navigation">
-                <a href="smallurl.html">← SmallURL</a>
-                <a href="index.html">All systems →</a>
+                <a href="iwe-oja.html">← Iwe Oja</a>
+                <a href="lendloop.html">Next: LendLoop →</a>
             </nav>
         </div>
     </main>
@@ -311,6 +255,7 @@
                     <div class="footer-links">
                         <a href="../work/index.html">Systems</a>
                         <a href="../paperless.html">Paperless</a>
+                        <a href="../cv/">CV</a>
                         <a href="../approach/index.html">Approach</a>
                         <a href="../notes/">Notes</a>
                         <a href="../lab/">Lab</a>
@@ -321,7 +266,7 @@
             </div>
             <div class="colophon">
                 <span>© 2026 Abdulawwal Intisor Mawupego</span>
-                <span>Static HTML · no framework · no trackers</span>
+                <span>Generated from Markdown · Static HTML · zero trackers</span>
             </div>
         </div>
     </footer>

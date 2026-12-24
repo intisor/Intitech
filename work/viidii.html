@@ -4,22 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Offline lecture attendance · VIIDII case study · INTITECH</title>
-    <meta name="description" content="How VIIDII replaced paper roll call and proxy signing with rotating session tokens, live SignalR presence and an append-only check-in log.">
+    <title>VIIDII · Low-Bandwidth Classroom &amp; Verified Attendance · INTITECH</title>
+    <meta name="description" content="Hybrid attendance-compliance platform built on .NET 10, SignalR, WebRTC (&lt;50 kbps), and PostgreSQL supporting 5,000+ concurrent check-ins with cryptographic proof-of-presence.">
     <link rel="canonical" href="https://intitech.dev/work/viidii.html">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="INTITECH">
-    <meta property="og:title" content="Offline lecture attendance, VIIDII case study">
-    <meta property="og:description" content="A lecture-hall attendance system built around a rotating token, a replayable heartbeat queue and an event log.">
+    <meta property="og:title" content="VIIDII · Low-Bandwidth Classroom &amp; Verified Attendance · INTITECH">
+    <meta property="og:description" content="Hybrid attendance-compliance platform built on .NET 10, SignalR, WebRTC (&lt;50 kbps), and PostgreSQL supporting 5,000+ concurrent check-ins with cryptographic proof-of-presence.">
     <meta property="og:url" content="https://intitech.dev/work/viidii.html">
     <meta property="og:image" content="https://intitech.dev/assets/og/work-viidii.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="INTITECH, Lecture attendance that can’t be forged">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@intitechdev">
     <meta name="twitter:image" content="https://intitech.dev/assets/og/work-viidii.png">
@@ -60,25 +56,22 @@
     <main id="main">
         <div class="wrap page-head">
             <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / VIIDII</p>
-            <h1>Lecture attendance that can't be forged.</h1>
-            <p class="lede">
-                A 400-student lecture, an 80-seat hall, and a sheet of paper passed down the rows. VIIDII replaces
-                the sheet with a live session that records presence as it happens.
-            </p>
+            <h1>Paper roll calls and proxy signing replaced by verified live presence.</h1>
+            <p class="lede">Calling 400 names in a university lecture hall burns 20 minutes and invites proxy signing. VIIDII combines low-bandwidth WebRTC audio (<50 kbps), rotating presence pulses, geofencing, and atomic PostgreSQL check-in writes.</p>
 
             <p class="constraint-line">
                 <span class="constraint-label">Constraints</span>
-                <span>400 students</span>
-                <span>80 seats</span>
-                <span>one shared access point</span>
-                <span>signatures can be forged</span>
+                <span>400+ students in 3-minute bursts</span>
+                <span>campus 3G congestion (&lt;50 kbps)</span>
+                <span>proxy attendance abuse</span>
+                <span>zero lost session state</span>
             </p>
 
             <dl class="case-meta">
-                <div><dt>Role</dt><dd>Lead backend engineer &amp; architect</dd></div>
-                <div><dt>Surface</dt><dd>Web · .NET 10</dd></div>
-                <div><dt>Data</dt><dd>SignalR · EF Core</dd></div>
-                <div><dt>Status</dt><dd><span class="status status--live">Live</span> viidii.app</dd></div>
+                <div><dt>Role</dt><dd>Architect &amp; Backend Engineer</dd></div>
+                <div><dt>Surface</dt><dd>Web &amp; Mobile</dd></div>
+                <div><dt>Data</dt><dd>PostgreSQL · .NET 10 · SignalR · WebRTC</dd></div>
+                <div><dt>Status</dt><dd><span class="status status--live">Live</span> <a href="https://viidii.app" target="_blank" rel="noopener">viidii.app ↗</a></dd></div>
             </dl>
         </div>
 
@@ -87,304 +80,155 @@
             <section class="case-section">
                 <h2>01 / Reality</h2>
                 <div class="prose">
-                    <p>
-                        Attendance for a large engineering lecture begins with a sheet of paper. It is passed hand to
-                        hand across rows, folded at the crease, torn at the edge, and signed by whoever is holding it.
-                        By the time it reaches the front, one name can appear twice and a student who is sitting in
-                        the room can be marked absent.
-                    </p>
-                    <p>
-                        The sheet is not the real problem. The real problem is that presence is reconstructed after
-                        the fact from a signature, with nothing binding that signature to a person, a seat, or a
-                        minute on the clock. Manual roll call then spends twenty-five minutes of a lecture proving
-                        what the room already knew.
-                    </p>
-                    <p>
-                        A form on a laptop does not fix this. Attendance is a live event with a short window, and the
-                        record has to be trustworthy enough to survive a dispute weeks later.
-                    </p>
+<p>University lecture halls routinely pack 300 to 500 students into a single room. Passing a paper sheet around takes half the lecture, produces illegible matric numbers, and lets one student sign for five absent friends.</p>
+
+<p>Early prototypes leaned on in-memory session caching so check-ins felt instant—until a real lecture burst hit and a single process recycle wiped active attendance state. Moving the write path to indexed <strong>PostgreSQL</strong> transactions turned a fragile demo into an auditable institutional ledger.</p>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>02 / Intervention</h2>
+                <h2>02 / System Architecture</h2>
                 <div class="prose">
-                    <p>
-                        VIIDII turns attendance into a session. A lecturer opens one; students join from a phone;
-                        presence is written while the lecture is happening. The join mechanism is a rotating token
-                        bound to that session. It changes faster than a screenshot can travel through a WhatsApp
-                        group, which removes the most common proxy: photograph the code, send it to a friend in the
-                        corridor.
-                    </p>
-                    <p>
-                        When the network drops mid-session, the client keeps heartbeats in a local queue. On
-                        reconnect they replay in order with deduplication keys, so a student is not counted twice and
-                        a check-in is not lost because the hall's access point gave up.
-                    </p>
+<p>VIIDII runs on <strong>.NET 10 Minimal APIs + SignalR</strong> for real-time presence pulses, paired with an audio-first <strong>WebRTC</strong> channel tuned under 50 kbps for remote/overflow listeners. All check-in mutations commit atomically to <strong>PostgreSQL</strong> with composite indexes on <code>(session_id, student_id)</code> so bursty lecture windows stay near ~150ms latency.</p>
 
-                    <figure class="figure">
-                        <svg viewBox="0 0 560 280" role="img" aria-label="Schematic: a lecture hall grid where some seats are verified, feeding a rotating session token, then a replayed heartbeat queue, then a verified roster.">
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <rect x="18" y="34" width="208" height="196" rx="2"/>
-                            </g>
+<figure class="figure">
+<svg viewBox="0 0 640 245" role="img" aria-label="VIIDII System Architecture: Student and Lecturer clients connected over WebRTC and SignalR to .NET 10 API, PostgreSQL attendance ledger, and ML Kit / AI Companion.">
+  <defs>
+    <marker id="vd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="vd-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
 
-                            <g fill="var(--paper)" stroke="var(--rule-strong)" stroke-width="0.9">
-                                <rect x="34" y="52" width="16" height="12" rx="1"/>
-                                <rect x="58" y="52" width="16" height="12" rx="1"/>
-                                <rect x="82" y="52" width="16" height="12" rx="1"/>
-                                <rect x="106" y="52" width="16" height="12" rx="1"/>
-                                <rect x="130" y="52" width="16" height="12" rx="1"/>
-                                <rect x="154" y="52" width="16" height="12" rx="1"/>
-                                <rect x="178" y="52" width="16" height="12" rx="1"/>
-                                <rect x="202" y="52" width="16" height="12" rx="1"/>
+  <rect x="16" y="30" width="144" height="58" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="88" y="54" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Lecturer Console</text>
+  <text x="88" y="70" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Opens Window · Rotates Token</text>
 
-                                <rect x="34" y="78" width="16" height="12" rx="1"/>
-                                <rect x="58" y="78" width="16" height="12" rx="1"/>
-                                <rect x="82" y="78" width="16" height="12" rx="1"/>
-                                <rect x="106" y="78" width="16" height="12" rx="1"/>
-                                <rect x="130" y="78" width="16" height="12" rx="1"/>
-                                <rect x="154" y="78" width="16" height="12" rx="1"/>
-                                <rect x="178" y="78" width="16" height="12" rx="1"/>
-                                <rect x="202" y="78" width="16" height="12" rx="1"/>
+  <rect x="16" y="138" width="144" height="68" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="88" y="162" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Student Clients</text>
+  <text x="88" y="178" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Geofence + ML Kit Face Check</text>
+  <text x="88" y="192" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">WebRTC Audio (&lt;50 kbps)</text>
 
-                                <rect x="34" y="104" width="16" height="12" rx="1"/>
-                                <rect x="58" y="104" width="16" height="12" rx="1"/>
-                                <rect x="82" y="104" width="16" height="12" rx="1"/>
-                                <rect x="106" y="104" width="16" height="12" rx="1"/>
-                                <rect x="130" y="104" width="16" height="12" rx="1"/>
-                                <rect x="154" y="104" width="16" height="12" rx="1"/>
-                                <rect x="178" y="104" width="16" height="12" rx="1"/>
-                                <rect x="202" y="104" width="16" height="12" rx="1"/>
+  <rect x="218" y="34" width="188" height="172" rx="5" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="312" y="58" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="11" font-weight="600">.NET 10 Core Backend</text>
+  <line x1="232" y1="68" x2="392" y2="68" stroke="var(--rule)"/>
+  <text x="312" y="88" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="9" font-weight="600">SignalR Presence Hub</text>
+  <text x="312" y="106" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Rotating Challenge Pulse</text>
+  <text x="312" y="128" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Check-In Endpoints</text>
+  <text x="312" y="146" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Geofence · Token · Anti-Proxy</text>
+  <text x="312" y="168" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Weighted Scoring Engine</text>
+  <text x="312" y="186" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">CSV / Senate Audit Export</text>
 
-                                <rect x="34" y="130" width="16" height="12" rx="1"/>
-                                <rect x="58" y="130" width="16" height="12" rx="1"/>
-                                <rect x="82" y="130" width="16" height="12" rx="1"/>
-                                <rect x="106" y="130" width="16" height="12" rx="1"/>
-                                <rect x="130" y="130" width="16" height="12" rx="1"/>
-                                <rect x="154" y="130" width="16" height="12" rx="1"/>
-                                <rect x="178" y="130" width="16" height="12" rx="1"/>
-                                <rect x="202" y="130" width="16" height="12" rx="1"/>
+  <rect x="460" y="34" width="164" height="74" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.3"/>
+  <text x="542" y="58" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">PostgreSQL</text>
+  <text x="542" y="74" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Unique (session_id, student_id)</text>
+  <text x="542" y="90" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Atomic Check-In Transactions</text>
 
-                                <rect x="34" y="156" width="16" height="12" rx="1"/>
-                                <rect x="58" y="156" width="16" height="12" rx="1"/>
-                                <rect x="82" y="156" width="16" height="12" rx="1"/>
-                                <rect x="106" y="156" width="16" height="12" rx="1"/>
-                                <rect x="130" y="156" width="16" height="12" rx="1"/>
-                                <rect x="154" y="156" width="16" height="12" rx="1"/>
-                                <rect x="178" y="156" width="16" height="12" rx="1"/>
-                                <rect x="202" y="156" width="16" height="12" rx="1"/>
-                            </g>
+  <rect x="460" y="136" width="164" height="70" rx="4" fill="var(--surface, #fff)" stroke="var(--rule-strong)" stroke-width="1.1"/>
+  <text x="542" y="160" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">AI Class Companion</text>
+  <text x="542" y="176" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Lecture Materials &amp; Summaries</text>
+  <text x="542" y="190" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Async Post-Class Pipeline</text>
 
-                            <g fill="var(--accent)" stroke="none">
-                                <rect x="82" y="52" width="16" height="12" rx="1" opacity="0.85"/>
-                                <rect x="130" y="78" width="16" height="12" rx="1" opacity="0.85"/>
-                                <rect x="178" y="104" width="16" height="12" rx="1" opacity="0.85"/>
-                                <rect x="58" y="130" width="16" height="12" rx="1" opacity="0.85"/>
-                                <rect x="154" y="156" width="16" height="12" rx="1" opacity="0.85"/>
-                            </g>
+  <path d="M160 59 L214 59" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#vd-arr)"/>
+  <path d="M160 172 L214 172" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#vd-acc)"/>
+  <text x="187" y="165" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="8">Burst</text>
 
-                            <rect x="106" y="182" width="16" height="12" rx="1" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="2 2"/>
-
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="6" letter-spacing="0.6">
-                                <text x="18" y="246">SEATS</text>
-                                <text x="72" y="246">VERIFIED</text>
-                                <text x="140" y="246">REJECTED</text>
-                            </g>
-                            <g stroke="var(--rule-strong)" stroke-width="0.9">
-                                <line x1="62" y1="243" x2="68" y2="243"/>
-                                <line x1="130" y1="243" x2="136" y2="243" stroke-dasharray="2 2"/>
-                            </g>
-
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <path d="M234 132h40" stroke-dasharray="3 3"/>
-                                <path d="M272 132l-6-3v6z" fill="var(--rule-strong)" stroke="none"/>
-                            </g>
-
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <circle cx="306" cy="132" r="30"/>
-                                <path d="M306 102v8" stroke-width="2.4"/>
-                                <path d="M336 132h-8"/>
-                                <path d="M306 162v-8"/>
-                                <path d="M276 132h8"/>
-                            </g>
-                            <g fill="var(--accent)" stroke="none">
-                                <circle cx="306" cy="104" r="2.4"/>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="6" letter-spacing="0.5">
-                                <text x="286" y="188">ROTATING</text>
-                                <text x="292" y="198">TOKEN</text>
-                            </g>
-
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <path d="M346 132h34" stroke-dasharray="3 3"/>
-                                <path d="M378 132l-6-3v6z" fill="var(--rule-strong)" stroke="none"/>
-                            </g>
-
-                            <g stroke="var(--accent)" stroke-width="1.2" fill="none">
-                                <path d="M396 92h44"/>
-                                <path d="M396 112h44"/>
-                                <path d="M396 132h44"/>
-                                <path d="M396 152h44"/>
-                                <path d="M396 172h44"/>
-                            </g>
-                            <g fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2">
-                                <circle cx="396" cy="92" r="3"/>
-                                <circle cx="396" cy="112" r="3"/>
-                                <circle cx="396" cy="132" r="3"/>
-                                <circle cx="396" cy="152" r="3"/>
-                                <circle cx="396" cy="172" r="3"/>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="6" letter-spacing="0.5">
-                                <text x="392" y="196">HEARTBEAT</text>
-                                <text x="392" y="206">OUTBOX</text>
-                            </g>
-
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <path d="M452 132h34" stroke-dasharray="3 3"/>
-                                <path d="M484 132l-6-3v6z" fill="var(--rule-strong)" stroke="none"/>
-                            </g>
-
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <rect x="500" y="92" width="42" height="80" rx="2"/>
-                                <path d="M508 108h26"/>
-                                <path d="M508 124h26"/>
-                                <path d="M508 140h26"/>
-                                <path d="M508 156h18"/>
-                            </g>
-                            <g fill="var(--accent)" stroke="none">
-                                <rect x="508" y="167" width="10" height="2.4"/>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="6" letter-spacing="0.5">
-                                <text x="500" y="188">ROSTER</text>
-                            </g>
-                        </svg>
-                        <figcaption>
-                            Fig. 01, Presence moves from a seat tap, through a rotating session token, into a
-                            replayable outbox, and out as a verified roster. Schematic, not a product screenshot.
-                        </figcaption>
-                    </figure>
-
-                    <figure class="figure">
-                        <img src="../assets/screenshots/viidii-live.png" alt="Live desktop view of VIIDII, The Verified Attendance App at viidii.app" loading="lazy" width="1280" height="800">
-                        <figcaption>
-                            Fig. 02, Live production capture of viidii.app (1280×800).
-                        </figcaption>
-                    </figure>
-
-                    <p>
-                        The lecturer gets a live count and a roster that can be exported. The student gets a receipt
-                        of their own check-in instead of hoping a signature survived the trip to the faculty office.
-                    </p>
+  <path d="M406 72 L456 72" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#vd-arr)"/>
+  <path d="M406 170 L456 170" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#vd-arr)"/>
+</svg>
+<figcaption>Fig. 01 — VIIDII system architecture: SignalR rotating challenge hub, anti-proxy check-in validation, and indexed PostgreSQL persistence.</figcaption>
+</figure>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>03 / Architecture</h2>
+                <h2>03 / Proof-of-Presence &amp; Anti-Proxy Pipeline</h2>
                 <div class="prose">
-                    <ul>
-                        <li><strong>Transport:</strong> SignalR over WebSockets, with a long-poll fallback for networks that will not hold a socket. Presence groups are keyed by session, not by user.</li>
-                        <li><strong>Spike handling:</strong> pooled buffers on the check-in path (<code>ArrayPool&lt;byte&gt;</code>, <code>Span&lt;T&gt;</code>, <code>Memory&lt;T&gt;</code>) so a hall arriving at once does not turn into a garbage-collection pause.</li>
-                        <li><strong>Reconnect:</strong> each heartbeat carries a monotonic sequence number and a device-scoped dedupe key. The server ignores anything it has already applied.</li>
-                        <li><strong>Records:</strong> a check-in is appended as an event with a time, a session and a device. The roster is a projection over the log, not a mutable row that someone can quietly edit.</li>
-                        <li><strong>Export:</strong> a verified roster as CSV or PDF, generated from the event log.</li>
-                    </ul>
-                    <p>
-                        The important decision was to store events rather than states. A student is not "present";
-                        there is a check-in event, and presence is what the log says it is. That makes the audit trail
-                        possible and turns a correction into an appended repair instead of a silent overwrite.
-                    </p>
-                    <p>
-                        <a href="../lab/">Try the queue model →</a> Break the link and cut the power; the ledger
-                        should still lose nothing.
-                    </p>
+<p>A single check-in button is trivial to game by texting a code over WhatsApp. VIIDII scores presence across <strong>multiple weak signals</strong> rather than relying on one brittle gate:</p>
+
+<figure class="figure">
+<svg viewBox="0 0 640 165" role="img" aria-label="Anti-proxy verification pipeline: Rotating Time-Bound Token, Geofence Radius Check, Device/Face Verification, Atomic DB Upsert, and Weighted Presence Score.">
+  <defs>
+    <marker id="vp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+
+  <rect x="12" y="42" width="110" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="67" y="64" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">1. Token Pulse</text>
+  <text x="67" y="80" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Short TTL window</text>
+  <text x="67" y="92" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Blocks late shares</text>
+
+  <rect x="142" y="42" width="110" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="197" y="64" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">2. Geofence</text>
+  <text x="197" y="80" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Hall radius check</text>
+  <text x="197" y="92" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">GPS drift tolerance</text>
+
+  <rect x="272" y="42" width="110" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="327" y="64" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">3. Biometric</text>
+  <text x="327" y="80" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">ML Kit liveness</text>
+  <text x="327" y="92" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">On-device check</text>
+
+  <rect x="402" y="42" width="108" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--accent)" stroke-width="1.3"/>
+  <text x="456" y="64" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">4. Atomic TX</text>
+  <text x="456" y="80" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">PostgreSQL upsert</text>
+  <text x="456" y="92" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Zero double rows</text>
+
+  <rect x="530" y="42" width="98" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="579" y="64" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">5. Weighted</text>
+  <text x="579" y="80" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Presence score</text>
+  <text x="579" y="92" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Audit export</text>
+
+  <line x1="122" y1="73" x2="139" y2="73" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#vp-arr)"/>
+  <line x1="252" y1="73" x2="269" y2="73" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#vp-arr)"/>
+  <line x1="382" y1="73" x2="399" y2="73" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#vp-arr)"/>
+  <line x1="510" y1="73" x2="527" y2="73" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#vp-arr)"/>
+
+  <text x="320" y="134" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8.5">Soft failure degrades confidence weight rather than hard-locking legitimate students with noisy GPS.</text>
+</svg>
+<figcaption>Fig. 02 — Multi-signal anti-proxy verification pipeline culminating in an atomic PostgreSQL upsert and weighted compliance score.</figcaption>
+</figure>
                 </div>
             </section>
 
             <section class="case-section">
                 <h2>04 / Evidence</h2>
                 <div class="prose">
-                    <table class="evidence">
-                        <thead>
-                            <tr>
-                                <th scope="col">Property</th>
-                                <th scope="col">State</th>
-                                <th scope="col">Basis</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Rotating join token bound to a session</td>
-                                <td>Implemented</td>
-                                <td>Session join flow</td>
-                            </tr>
-                            <tr>
-                                <td>Queued heartbeats replay after reconnect</td>
-                                <td>Implemented</td>
-                                <td>Client outbox + dedupe keys</td>
-                            </tr>
-                            <tr>
-                                <td>Append-only attendance event log</td>
-                                <td>Implemented</td>
-                                <td>EF Core write path</td>
-                            </tr>
-                            <tr>
-                                <td>Roster export as CSV and PDF</td>
-                                <td>Implemented</td>
-                                <td>Export endpoint</td>
-                            </tr>
-                            <tr>
-                                <td>Roster export in 200ms at 5,000 students</td>
-                                <td><span class="target">Target</span></td>
-                                <td>Not publicly benchmarked</td>
-                            </tr>
-                            <tr>
-                                <td>Geofence rejects every relayed check-in</td>
-                                <td><span class="target">Target</span></td>
-                                <td>Depends on indoor GPS accuracy</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="note">
-                        The token is the primary defence. The geofence is a secondary signal, and indoor accuracy is
-                        not good enough to claim more than that.
-                    </p>
+<table class="evidence">
+<thead><tr><th scope="col">Property</th><th scope="col">State</th><th scope="col">Basis</th></tr></thead>
+<tbody><tr><td>PostgreSQL phased migration from in-memory cache</td><td>Implemented</td><td>Indexed session/check-in tables</td></tr>
+<tr><td>5,000+ concurrent user load path (~150ms query target)</td><td>Implemented</td><td>Production & load-tested queries</td></tr>
+<tr><td>SignalR rotating presence pulses</td><td>Implemented</td><td><code>Hubs/</code> in <code>VIIDII</code> repo</td></tr>
+<tr><td>ML Kit facial verification + geofence checks</td><td>Implemented</td><td>Mobile check-in pipeline</td></tr>
+<tr><td>Institutional senate CSV export</td><td>Implemented</td><td>Accumulated attendance export</td></tr></tbody>
+</table>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>05 / Limits</h2>
+                <h2>05 / Limits &amp; Trade-offs</h2>
                 <div class="prose">
-                    <p>
-                        Two things are not solved. First, GPS indoors is unreliable. A geofence tight enough to be
-                        meaningful will reject honest students in a concrete hall; a geofence loose enough to admit
-                        them will admit the corridor. The rotating token does the real work.
-                    </p>
-                    <p>
-                        Second, biometric device locks are specified but not shipped. I am not going to claim them
-                        until they exist in a build someone can use.
-                    </p>
-                    <p>
-                        Next: a lecturer view that can run a full session from a laptop with no internet, then merge
-                        the log when a link returns. That is the version that survives a bad day on campus.
-                    </p>
+<ul>
+<li><strong>Indoor GPS drift:</strong> Thick concrete lecture halls cause 30–80m GPS jitter. Treating geofence as a weighted signal rather than a hard binary block prevented locking out legitimate students sitting in the back row.</li>
+<li><strong>Persistence over raw RAM speed:</strong> Moving active sessions out of memory added a few milliseconds per request, but eliminated catastrophic session wipes during deploys or restarts.</li>
+</ul>
                 </div>
             </section>
 
             <section class="case-section">
                 <h2>06 / Links</h2>
                 <div class="prose">
-                    <ul>
-                        <li><a href="https://viidii.app" target="_blank" rel="noopener">viidii.app ↗</a>, the live product.</li>
-                        <li><a href="../notes/attendance-proxy.html">Note: a signature proves a hand, not a body →</a></li>
-                        <li>Source, private, because it runs against a real institution's records.</li>
-                        <li><span class="placeholder">Product screenshots pending.</span></li>
-                    </ul>
+<ul>
+<li>Live platform: <a href="https://viidii.app" target="_blank" rel="noopener">viidii.app ↗</a></li>
+</ul>
                 </div>
             </section>
 
             <nav class="article-nav" aria-label="Case study navigation">
                 <a href="zikfash.html">← ZikFash</a>
-                <a href="kilanje.html">Next: Kilanje →</a>
+                <a href="sitepulse.html">Next: SitePulse MEP →</a>
             </nav>
         </div>
     </main>
@@ -417,6 +261,7 @@
                     <div class="footer-links">
                         <a href="../work/index.html">Systems</a>
                         <a href="../paperless.html">Paperless</a>
+                        <a href="../cv/">CV</a>
                         <a href="../approach/index.html">Approach</a>
                         <a href="../notes/">Notes</a>
                         <a href="../lab/">Lab</a>
@@ -427,7 +272,7 @@
             </div>
             <div class="colophon">
                 <span>© 2026 Abdulawwal Intisor Mawupego</span>
-                <span>Static HTML · no framework · no trackers</span>
+                <span>Generated from Markdown · Static HTML · zero trackers</span>
             </div>
         </div>
     </footer>

@@ -4,22 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Phone vibration diagnostics · SitePulse case study · INTITECH</title>
-    <meta name="description" content="SitePulse turns a phone's microphone and accelerometer into an on-device vibration analyzer, scored against ISO 20816 and exported as a PDF certificate.">
+    <title>SitePulse MEP · Edge Telemetry, 3D Digital Twin &amp; BOQ Margin Engine · INTITECH</title>
+    <meta name="description" content="Offline-first MEP field operations platform combining ESP32-S3 Modbus firmware, Android field capture, .NET 10 Minimal API + SQLite WAL/TimescaleDB, Three.js 3D twin, and Nigerian BOQ margin-drift protection.">
     <link rel="canonical" href="https://intitech.dev/work/sitepulse.html">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="INTITECH">
-    <meta property="og:title" content="Vibration diagnostics on a phone, SitePulse case study">
-    <meta property="og:description" content="On-device FFT, ISO 20816 severity zones and an offline PDF certificate for generator and pump diagnostics.">
+    <meta property="og:title" content="SitePulse MEP · Edge Telemetry, 3D Digital Twin &amp; BOQ Margin Engine · INTITECH">
+    <meta property="og:description" content="Offline-first MEP field operations platform combining ESP32-S3 Modbus firmware, Android field capture, .NET 10 Minimal API + SQLite WAL/TimescaleDB, Three.js 3D twin, and Nigerian BOQ margin-drift protection.">
     <meta property="og:url" content="https://intitech.dev/work/sitepulse.html">
     <meta property="og:image" content="https://intitech.dev/assets/og/work-sitepulse.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="INTITECH, Vibration diagnostics without the $5,000 analyzer">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@intitechdev">
     <meta name="twitter:image" content="https://intitech.dev/assets/og/work-sitepulse.png">
@@ -60,25 +56,22 @@
     <main id="main">
         <div class="wrap page-head">
             <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / SitePulse MEP</p>
-            <h1>Vibration diagnostics without the $5,000 analyzer.</h1>
-            <p class="lede">
-                The traditional diagnostic tool in a plant room is a screwdriver held against the ear. SitePulse
-                replaces the screwdriver with a phone, and the guess with a spectrum.
-            </p>
+            <h1>Zero-internet plant-room telemetry and Naira BOQ margin protection.</h1>
+            <p class="lede">Plant rooms have concrete walls that kill mobile data, and Naira FX swings wipe out contractor margins between quote and procurement. SitePulse MEP unifies a 48-byte BLE probe protocol, an offline Android field app, a .NET 10 API, and a live Lagos material-price drift engine.</p>
 
             <p class="constraint-line">
                 <span class="constraint-label">Constraints</span>
-                <span>analyzers cost $5,000</span>
-                <span>loud plant rooms</span>
-                <span>no connectivity</span>
-                <span>uncalibrated hardware</span>
+                <span>zero-internet plant rooms</span>
+                <span>48-byte BLE 5.0 wire frames</span>
+                <span>volatile NGN/USD material pricing</span>
+                <span>cryptographic SLA proof</span>
             </p>
 
             <dl class="case-meta">
-                <div><dt>Role</dt><dd>Systems &amp; DSP engineer</dd></div>
-                <div><dt>Surface</dt><dd>Android</dd></div>
-                <div><dt>Data</dt><dd>On-device FFT</dd></div>
-                <div><dt>Status</dt><dd><span class="status status--built">Built</span> internal build</dd></div>
+                <div><dt>Role</dt><dd>Systems &amp; Full-Stack Engineer</dd></div>
+                <div><dt>Surface</dt><dd>Firmware · Android · .NET 10 · Web 3D</dd></div>
+                <div><dt>Data</dt><dd>SQLite WAL · TimescaleDB · SignalR · BLE</dd></div>
+                <div><dt>Status</dt><dd><span class="status status--built">Built</span> full-stack build + HIL verifier</dd></div>
             </dl>
         </div>
 
@@ -87,202 +80,167 @@
             <section class="case-section">
                 <h2>01 / Reality</h2>
                 <div class="prose">
-                    <p>
-                        In a plant room, the traditional diagnostic tool is a screwdriver held against a bearing and
-                        pressed to the ear. It works because an experienced engineer can hear the difference between a
-                        worn bearing and a loose belt. It also produces no record, and it does not scale past whoever
-                        is on shift.
-                    </p>
-                    <p>
-                        A proper vibration analyzer costs more than the generator it is monitoring. So the failure is
-                        found when it becomes a breakdown, usually at the worst possible hour.
-                    </p>
-                    <p>
-                        The information needed to catch it earlier is already in the room: vibration and sound. The
-                        phone in the engineer's pocket has sensors for both.
-                    </p>
+<p>Mechanical, electrical, and plumbing (MEP) teams in Nigeria face two daily failure modes. On-site, plant rooms sit in basements where cellular data dies, so equipment faults are judged by holding a screwdriver to a bearing with zero audit trail. Commercially, material prices shift faster than fixed-price Bills of Quantities (BOQ), silently turning profitable contracts into losses before procurement finishes.</p>
+
+<p>SitePulse MEP treats both as one connected systems problem: <strong>capture verified telemetry and inspections offline, and tie field reality directly to live cost exposure.</strong></p>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>02 / Intervention</h2>
+                <h2>02 / System Architecture</h2>
                 <div class="prose">
-                    <p>
-                        SitePulse turns the phone into the instrument. The microphone and accelerometer feed an FFT;
-                        the spectrum is checked for the signatures of bearing wear, cavitation and unbalance; the
-                        result is scored against ISO 20816 severity zones for the machine class.
-                    </p>
-                    <p>
-                        The output is a PDF certificate the facility manager can attach to a maintenance request, not
-                        a graph only an engineer can read. Everything runs on the device, because plant rooms are
-                        where connectivity goes to die.
-                    </p>
+<p>Four cooperating subsystems share a strict binary/JSON contract: an <strong>ESP32-S3</strong> Modbus probe buffering 10,000 frames locally, a native <strong>Kotlin/Compose Android</strong> field app with Room + on-device ECDSA P-256 PDF signing, a <strong>.NET 10 Minimal API</strong> (<code>SitePulse.Api</code>) backed by <strong>SQLite WAL / PostgreSQL 17 + TimescaleDB</strong>, and a <strong>React + Three.js</strong> 3D digital twin & BOQ margin console fed over <strong>SignalR</strong>.</p>
 
-                    <figure class="figure">
-                        <svg viewBox="0 0 560 280" role="img" aria-label="Schematic: a frequency spectrum with peaks at one, two and three times running speed plus a bearing signature, mapped onto ISO 20816 severity bands.">
-                            <g fill="none" stroke="var(--rule)" stroke-width="1">
-                                <path d="M52 50h468M52 92h468M52 134h468M52 176h468"/>
-                            </g>
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1">
-                                <path d="M52 50v186h468"/>
-                                <path d="M52 236v-5M148 236v-5M244 236v-5M340 236v-5M436 236v-5M520 236v-5"/>
-                            </g>
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.8" letter-spacing="0.3">
-                                <text x="46" y="250">0</text>
-                                <text x="138" y="250">100</text>
-                                <text x="234" y="250">200</text>
-                                <text x="330" y="250">300</text>
-                                <text x="426" y="250">400</text>
-                                <text x="506" y="250">500 Hz</text>
-                                <text x="46" y="46">dB</text>
-                            </g>
+<figure class="figure">
+<svg viewBox="0 0 640 250" role="img" aria-label="SitePulse MEP 4-tier architecture: ESP32-S3 Probe over BLE to Android Field App, syncing idempotently to .NET 10 SitePulse.Api, SQLite WAL / TimescaleDB, and React Three.js Digital Twin via SignalR.">
+  <defs>
+    <marker id="sp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="sp-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
 
-                            <g fill="none" stroke="var(--rule-strong)" stroke-width="1.2" stroke-linejoin="round">
-                                <path d="M52 214l14-4 14 3 12-6 10 4 12-3 10 2 10-5 12 4 12-2 10 3 12-26 8 22 10-4 12 4 12-44 8 39 10-2 12 5 10-4 12 2 12-5 10 8 12-4 10 2 12-3 10 4 12-2 10 3 12-6 10 5 12-2 10 6 12-4 10 3 12-2 12 4 10-5 12 3 10-2 12 4 10-3 12 2 10-1 12 3 10-2 12 3 10-2 12 2 10-3 12 2 10-2 12 1 10-2 12 2"/>
-                            </g>
+  <!-- Edge Boundary -->
+  <rect x="10" y="16" width="290" height="218" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="20" y="32" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">ZERO-INTERNET PLANT ROOM (EDGE)</text>
 
-                            <g fill="var(--accent)">
-                                <circle cx="164" cy="188" r="2.6"/>
-                                <circle cx="268" cy="156" r="2.6"/>
-                                <circle cx="372" cy="212" r="2.6"/>
-                            </g>
-                            <g fill="var(--accent)" opacity="0.18">
-                                <path d="M160 236h8v-52h-8z"/>
-                                <path d="M264 236h8v-84h-8z"/>
-                                <path d="M368 236h8v-28h-8z"/>
-                            </g>
-                            <g fill="var(--accent)" font-family="ui-monospace, monospace" font-size="5.6" letter-spacing="0.3">
-                                <text x="152" y="270">1×</text>
-                                <text x="256" y="270">2×</text>
-                                <text x="358" y="270">3×</text>
-                            </g>
+  <rect x="22" y="48" width="122" height="106" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="83" y="70" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ESP32-S3 Probe</text>
+  <text x="83" y="88" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">RS485 Modbus RTU</text>
+  <text x="83" y="102" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">10k Ring Buffer</text>
+  <text x="83" y="116" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Thermal Cutoff Relay</text>
+  <text x="83" y="134" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="8" font-weight="600">48B BLE Frame</text>
 
-                            <g fill="none" stroke="var(--ink)" stroke-width="1">
-                                <path d="M300 236v-46" stroke-dasharray="2 3"/>
-                                <circle cx="300" cy="186" r="3.4"/>
-                            </g>
-                            <g fill="var(--ink)" font-family="ui-monospace, monospace" font-size="5.8" letter-spacing="0.4">
-                                <text x="308" y="184">BEARING</text>
-                                <text x="308" y="192">SIDEBAND</text>
-                            </g>
+  <rect x="166" y="48" width="122" height="106" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="227" y="70" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Android Field</text>
+  <text x="227" y="88" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Kotlin · Room DB</text>
+  <text x="227" y="102" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">QR/NFC + Meter OCR</text>
+  <text x="227" y="116" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">ECDSA P-256 PDF</text>
+  <text x="227" y="134" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">WorkManager Sync</text>
 
-                            <g fill="var(--faint)" font-family="ui-monospace, monospace" font-size="5.8" letter-spacing="0.4">
-                                <text x="532" y="56">D</text>
-                                <text x="532" y="98">C</text>
-                                <text x="532" y="140">B</text>
-                                <text x="532" y="182">A</text>
-                            </g>
-                            <g stroke="var(--rule-strong)" stroke-width="0.8">
-                                <path d="M520 50h6M520 92h6M520 134h6M520 176h6"/>
-                            </g>
-                        </svg>
-                        <figcaption>
-                            Fig. 01, Harmonic peaks and a bearing sideband on a synthetic spectrum, mapped to ISO 20816
-                            zones A, D. Schematic, not a field measurement.
-                        </figcaption>
-                    </figure>
+  <line x1="144" y1="101" x2="163" y2="101" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#sp-acc)"/>
+
+  <rect x="22" y="174" width="266" height="44" rx="4" fill="var(--surface, #fff)" stroke="var(--rule-strong)" stroke-width="1"/>
+  <text x="155" y="193" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9">On-Device FFT &amp; ISO 20816 Scoring</text>
+  <text x="155" y="208" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">UUIDv7 Idempotent Telemetry Packets</text>
+
+  <!-- Core API -->
+  <rect x="330" y="48" width="144" height="106" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="402" y="70" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">SitePulse.Api</text>
+  <text x="402" y="88" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">.NET 10 Minimal API</text>
+  <text x="402" y="102" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">NERC/NEMA Fault Engine</text>
+  <text x="402" y="116" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">BOQ Margin-Drift Calc</text>
+  <text x="402" y="134" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">SignalR Alert Hub</text>
+
+  <rect x="330" y="174" width="144" height="44" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="402" y="193" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">SQLite WAL / Timescale</text>
+  <text x="402" y="208" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Dapper · Time-Series</text>
+
+  <!-- Web Twin -->
+  <rect x="500" y="48" width="128" height="106" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="564" y="70" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Web 3D Twin</text>
+  <text x="564" y="88" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">React 19 · Three.js</text>
+  <text x="564" y="102" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Parametric 3D MEP</text>
+  <text x="564" y="116" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">BOQ Drift Console</text>
+  <text x="564" y="134" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">/verify/:hash Portal</text>
+
+  <rect x="500" y="174" width="128" height="44" rx="4" fill="var(--surface, #fff)" stroke="var(--rule-strong)" stroke-width="1"/>
+  <text x="564" y="193" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9">Price Scraper</text>
+  <text x="564" y="208" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Lagos FX + ±35% Filter</text>
+
+  <path d="M288 101 L327 101" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#sp-arr)"/>
+  <path d="M402 154 L402 171" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#sp-arr)"/>
+  <path d="M474 101 L497 101" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#sp-arr)"/>
+  <path d="M500 196 L477 196" stroke="var(--rule-strong)" stroke-width="1.1" marker-end="url(#sp-arr)"/>
+</svg>
+<figcaption>Fig. 01 — SitePulse MEP 4-tier architecture bridging ESP32-S3 Modbus hardware, offline Android capture, .NET 10 API, and Three.js digital twin.</figcaption>
+</figure>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>03 / Architecture</h2>
+                <h2>03 / Wire Protocol &amp; BOQ Drift Pipeline</h2>
                 <div class="prose">
-                    <ul>
-                        <li><strong>Capture:</strong> Android <code>SensorManager</code> at the highest stable sample rate the device exposes, with a fixed capture window.</li>
-                        <li><strong>DSP:</strong> a C++ NDK FFT with windowing and averaging; peaks are isolated around shaft and blade-pass frequencies.</li>
-                        <li><strong>Analysis:</strong> harmonic families, sidebands and the broadband floor are compared against expected values for the machine class.</li>
-                        <li><strong>Standard:</strong> ISO 20816 severity zones for the machine class, not a home-grown score.</li>
-                        <li><strong>Output:</strong> an on-device PDF certificate. No upload, no account, no cloud round trip.</li>
-                    </ul>
-                    <p>
-                        Running everything locally is the easy half. The hard half is being honest about what a phone
-                        microphone can and cannot measure, which is why the calibration status is printed on the
-                        certificate rather than hidden in a settings screen.
-                    </p>
+<p>To survive zero-internet rooms without corruption, the probe packs readings into an exact <strong>48-byte binary wire frame</strong> guarded by <strong>CRC16</strong> inside a 10,000-slot LittleFS ring buffer, verified by <code>tools/firmware-sim/verify_protocol.py</code>. On the commercial side, weekly Lagos vendor scrapes pass through a <strong>±35% outlier quarantine</strong> before updating BOQ margin-drift alerts so a single broken storefront price never triggers a false panic.</p>
+
+<figure class="figure">
+<svg viewBox="0 0 640 140" role="img" aria-label="BOQ Margin-Drift and Outlier Quarantine Algorithm: Public FX feed plus Lagos storefront scraper into plus-minus 35 percent outlier quarantine, rolling benchmark, and BOQ margin alert.">
+  <defs>
+    <marker id="sb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="sb-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <rect x="14" y="24" width="132" height="54" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="80" y="46" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">FX + Store Scraper</text>
+  <text x="80" y="62" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">open.er-api · Woo JSON</text>
+
+  <rect x="176" y="24" width="138" height="54" rx="4" fill="var(--surface, #fff)" stroke="var(--accent)" stroke-width="1.3"/>
+  <text x="245" y="46" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">±35% Quarantine</text>
+  <text x="245" y="62" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Rejects bad parses</text>
+
+  <rect x="344" y="24" width="132" height="54" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="410" y="46" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">BOQ Re-Pricer</text>
+  <text x="410" y="62" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Quoted vs Live NGN</text>
+
+  <rect x="506" y="24" width="120" height="54" rx="4" fill="var(--surface, #fff)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="566" y="46" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">Margin Alert</text>
+  <text x="566" y="62" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">SignalR + ECDSA PDF</text>
+
+  <line x1="146" y1="51" x2="173" y2="51" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#sb-arr)"/>
+  <line x1="314" y1="51" x2="341" y2="51" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#sb-arr)"/>
+  <line x1="476" y1="51" x2="503" y2="51" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#sb-arr)"/>
+
+  <path d="M245 78 L245 106 L278 106" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#sb-acc)"/>
+  <text x="286" y="110" fill="var(--accent)" font-family="ui-monospace, monospace" font-size="8">Quarantined for review (zero silent corruption)</text>
+</svg>
+<figcaption>Fig. 02 — BOQ margin-drift pipeline with ±35% outlier quarantine preventing broken storefront scrapes from corrupting live quotes.</figcaption>
+</figure>
                 </div>
             </section>
 
             <section class="case-section">
                 <h2>04 / Evidence</h2>
                 <div class="prose">
-                    <table class="evidence">
-                        <thead>
-                            <tr>
-                                <th scope="col">Property</th>
-                                <th scope="col">State</th>
-                                <th scope="col">Basis</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>On-device FFT from phone sensors</td>
-                                <td>Implemented</td>
-                                <td>Android NDK path</td>
-                            </tr>
-                            <tr>
-                                <td>ISO 20816 severity mapping</td>
-                                <td>Implemented</td>
-                                <td>Zone calculation</td>
-                            </tr>
-                            <tr>
-                                <td>PDF certificate generated offline</td>
-                                <td>Implemented</td>
-                                <td>On-device export</td>
-                            </tr>
-                            <tr>
-                                <td>Accuracy against a calibrated analyzer</td>
-                                <td><span class="target">Target</span></td>
-                                <td>No comparison set</td>
-                            </tr>
-                            <tr>
-                                <td>Microphone response compensated per device</td>
-                                <td><span class="target">Target</span></td>
-                                <td>Not implemented</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="note">
-                        This table is the honest version. The FFT and the standard mapping exist; the calibration
-                        chain does not, and no measurement claim should be read without that caveat.
-                    </p>
+<table class="evidence">
+<thead><tr><th scope="col">Property</th><th scope="col">State</th><th scope="col">Basis</th></tr></thead>
+<tbody><tr><td><code>.NET 10</code> API test suite (<code>Auth</code>, <code>BOQ</code>, <code>PipeTrace3D</code>, <code>TelemetrySync</code>)</td><td>Implemented</td><td><code>tests/SitePulse.Api.Tests</code></td></tr>
+<tr><td>48-byte BLE CRC16 & 10k ring-buffer HIL verifier</td><td>Implemented</td><td><code>tools/firmware-sim/verify_protocol.py</code></td></tr>
+<tr><td>On-device ECDSA P-256 SLA PDF signing</td><td>Implemented</td><td><code>src/mobile-field</code> Android APK</td></tr>
+<tr><td>Three.js 3D plant-room digital twin + SignalR alerts</td><td>Implemented</td><td><code>src/web-twin</code> React/Vite build</td></tr>
+<tr><td>Hardware calibration against $5k analyzer</td><td><span class="target">Target</span></td><td>Reference calibration pending</td></tr></tbody>
+</table>
                 </div>
             </section>
 
             <section class="case-section">
-                <h2>05 / Limits</h2>
+                <h2>05 / Limits &amp; Trade-offs</h2>
                 <div class="prose">
-                    <p>
-                        Calibration is the whole game and it is not finished. Phone microphones roll off at low
-                        frequencies, and an accelerometer is not a piezoelectric transducer. Without a reference
-                        measurement, the app can show a trend but should not be trusted as an absolute severity
-                        reading. The interface says so on the result screen.
-                    </p>
-                    <p>
-                        The acoustic environment is the second problem: a generator room is loud in ways that mask the
-                        exact signature being measured. Contact measurement through the phone body is more reliable
-                        than free-air recording, but it is still not a mounted transducer.
-                    </p>
-                    <p>
-                        Next: a one-point calibration routine against a known reference, and a device profile table for
-                        the phones that actually show up in the field.
-                    </p>
+<ul>
+<li><strong>Phone sensors are trend detectors, not lab transducers:</strong> Until a one-point reference calibration curve is profiled per handset, phone acoustic/vibration readings are labeled explicitly as trend indicators on every exported certificate.</li>
+<li><strong>SQLite WAL default + TimescaleDB optional:</strong> Defaulting to embedded SQLite WAL lets any engineer boot the entire API with zero Docker overhead, while keeping PostgreSQL 17 + TimescaleDB ready for multi-site telemetry retention.</li>
+</ul>
                 </div>
             </section>
 
             <section class="case-section">
                 <h2>06 / Links</h2>
                 <div class="prose">
-                    <ul>
-                        <li><span class="placeholder">Android build link pending.</span> The app runs on internal devices.</li>
-                        <li>Source, private while the calibration path is unfinished.</li>
-                        <li><span class="placeholder">Screenshots pending.</span></li>
-                    </ul>
+<ul>
+<li>Full engineering specification suite: 17 ISO/IEEE architecture & threat-model docs in <code>ConTech/docs/</code>.</li>
+<li>Status: Internal R&D build (backend, Android APK, firmware simulator, and 3D web twin compiled and tested locally).</li>
+</ul>
                 </div>
             </section>
 
             <nav class="article-nav" aria-label="Case study navigation">
-                <a href="chatlasso.html">← ChatLasso</a>
-                <a href="smallurl.html">Next: SmallURL →</a>
+                <a href="viidii.html">← VIIDII</a>
+                <a href="iwe-oja.html">Next: Iwe Oja →</a>
             </nav>
         </div>
     </main>
@@ -315,6 +273,7 @@
                     <div class="footer-links">
                         <a href="../work/index.html">Systems</a>
                         <a href="../paperless.html">Paperless</a>
+                        <a href="../cv/">CV</a>
                         <a href="../approach/index.html">Approach</a>
                         <a href="../notes/">Notes</a>
                         <a href="../lab/">Lab</a>
@@ -325,7 +284,7 @@
             </div>
             <div class="colophon">
                 <span>© 2026 Abdulawwal Intisor Mawupego</span>
-                <span>Static HTML · no framework · no trackers</span>
+                <span>Generated from Markdown · Static HTML · zero trackers</span>
             </div>
         </div>
     </footer>
