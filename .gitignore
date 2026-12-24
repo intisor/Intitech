@@ -5,3 +5,9 @@ __pycache__/
 # Outreach lead data stays local
 outreach/leads.csv
 outreach/dm-tracker.csv
+
+LinkScout_*.json
+iwe-oja/
+tools/audio-pipeline/output/
+tools/audio-pipeline/*.wav
+tools/audio-pipeline/*.mp3
