@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Iwe Oja · Voice-First Market Ledger &amp; Open Commodity Feed · INTITECH</title>
-    <meta name="description" content="Python FastAPI and faster-whisper voice-to-ledger service for Nigerian market traders in English, Pidgin, and Yoruba, paired with oja-prices open commodity feed and WER evaluation harness.">
+    <title>Iwe Oja · Voice-First Market Trader Ledger · INTITECH</title>
+    <meta name="description" content="Python FastAPI and faster-whisper voice-to-ledger service for Nigerian market traders in English, Pidgin, and Yoruba, with a WER evaluation harness and non-hallucination sync contracts.">
     <link rel="canonical" href="https://intitech.dev/work/iwe-oja.html">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="INTITECH">
-    <meta property="og:title" content="Iwe Oja · Voice-First Market Ledger &amp; Open Commodity Feed · INTITECH">
-    <meta property="og:description" content="Python FastAPI and faster-whisper voice-to-ledger service for Nigerian market traders in English, Pidgin, and Yoruba, paired with oja-prices open commodity feed and WER evaluation harness.">
+    <meta property="og:title" content="Iwe Oja · Voice-First Market Trader Ledger · INTITECH">
+    <meta property="og:description" content="Python FastAPI and faster-whisper voice-to-ledger service for Nigerian market traders in English, Pidgin, and Yoruba, with a WER evaluation harness and non-hallucination sync contracts.">
     <meta property="og:url" content="https://intitech.dev/work/iwe-oja.html">
     <meta property="og:image" content="https://intitech.dev/assets/og/work.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -55,9 +55,9 @@
 
     <main id="main">
         <div class="wrap page-head">
-            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / Iwe Oja &amp; Oja Prices</p>
+            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="index.html">Systems</a> / Iwe Oja</p>
             <h1>Voice-first market bookkeeping built for Pidgin, Yoruba, and noisy stalls.</h1>
-            <p class="lede">Market traders will not tap 12 dropdowns while customers wait, and they will abandon any app that silently mishears 15k as 50k. Iwe Oja tests the hardest risk first: a Python FastAPI + faster-whisper pipeline with strict non-hallucination guarantees, paired with the open oja-prices commodity feed.</p>
+            <p class="lede">Market traders will not tap 12 dropdowns while customers wait, and they will abandon any app that silently mishears 15k as 50k. Iwe Oja tests the hardest risk first: a Python FastAPI + faster-whisper pipeline with strict non-hallucination guarantees and offline two-phone merge contracts.</p>
 
             <p class="constraint-line">
                 <span class="constraint-label">Constraints</span>
@@ -71,7 +71,7 @@
                 <div><dt>Role</dt><dd>Creator &amp; Backend/AI Engineer</dd></div>
                 <div><dt>Surface</dt><dd>Python FastAPI · PWA · Static Feed</dd></div>
                 <div><dt>Data</dt><dd>faster-whisper · Pydantic · SQLite</dd></div>
-                <div><dt>Status</dt><dd><span class="status status--live">Live</span> <a href="https://ojaprices.intitech.dev" target="_blank" rel="noopener">ojaprices.intitech.dev ↗</a></dd></div>
+                <div><dt>Status</dt><dd><span class="status status--live">Live</span> <a href="https://iweoja.intitech.dev" target="_blank" rel="noopener">iweoja.intitech.dev ↗</a></dd></div>
             </dl>
         </div>
 
@@ -89,7 +89,7 @@
             <section class="case-section">
                 <h2>02 / System Architecture</h2>
                 <div class="prose">
-<p>The Python backend (<code>iwe-oja/server/</code>) exposes a stateless <strong>FastAPI</strong> <code>POST /parse</code> endpoint backed by <strong>faster-whisper (int8 CPU)</strong> and strict <strong>Pydantic</strong> contracts (<code>server/app/models.py</code>). Alongside it, <strong>oja-prices</strong> (<code>ojaprices.intitech.dev</code>) compiles a static SQLite-backed Nigerian commodity price feed, and <strong>KoraLoop</strong> captures lightweight local-first user feedback.</p>
+<p>The Python backend (<code>iwe-oja/server/</code>) exposes a stateless <strong>FastAPI</strong> <code>POST /parse</code> endpoint backed by <strong>faster-whisper (int8 CPU)</strong> and strict <strong>Pydantic</strong> contracts (<code>server/app/models.py</code>). It consumes open-market sanity bounds from <strong><a href="eloni.html">Eloni</a></strong> (formerly <code>oja-prices</code>), while <strong>KoraLoop</strong> captures lightweight local-first feedback.</p>
 
 <figure class="figure">
 <svg viewBox="0 0 640 235" role="img" aria-label="Iwe Oja System Architecture: Voice clip to FastAPI and faster-whisper, rule extractor, Pydantic confidence validator, human review card, and companion oja-prices static feed.">
@@ -135,7 +135,7 @@
   <text x="271" y="199" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">WER · Field Acc · Full-Entry Acc</text>
 
   <rect x="404" y="148" width="224" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--rule-strong)" stroke-width="1.1"/>
-  <text x="516" y="170" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">oja-prices &amp; KoraLoop</text>
+  <text x="516" y="170" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Eloni &amp; KoraLoop</text>
   <text x="516" y="186" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">SQLite commodity price snapshots</text>
   <text x="516" y="199" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Local-first feedback &amp; alias engine</text>
 
@@ -197,7 +197,7 @@
 <thead><tr><th scope="col">Property</th><th scope="col">State</th><th scope="col">Basis</th></tr></thead>
 <tbody><tr><td>FastAPI <code>/parse</code> + Pydantic extraction & merge invariants</td><td>Implemented</td><td>26/26 <code>unittest</code> passing (<code>0.049s</code>)</td></tr>
 <tr><td>10-clip EN / Pidgin / Yoruba WER harness</td><td>Implemented</td><td><code>eval/phrases.json</code>, <code>transcribe.py</code>, <code>score.mjs</code></td></tr>
-<tr><td><code>oja-prices</code> open Nigerian commodity price feed</td><td>Implemented</td><td>Live at <code>ojaprices.intitech.dev</code></td></tr>
+<tr><td><a href="eloni.html">Eloni</a> open-market sanity feed (formerly <code>oja-prices</code>)</td><td>Live</td><td><code>ojaprices.intitech.dev</code></td></tr>
 <tr><td><code>KoraLoop</code> local-first feedback & alias engine</td><td>Implemented</td><td><code>github.com/intisor/koraloop</code></td></tr>
 <tr><td>Live market audio benchmark report (<code>eval/report.md</code>)</td><td><span class="target">Target</span></td><td>Field audio recording pending</td></tr></tbody>
 </table>
@@ -219,15 +219,15 @@
                 <div class="prose">
 <ul>
 <li>Live PWA & API: <a href="https://iweoja.intitech.dev" target="_blank" rel="noopener">iweoja.intitech.dev ↗</a></li>
-<li>Live commodity feed: <a href="https://ojaprices.intitech.dev" target="_blank" rel="noopener">ojaprices.intitech.dev ↗</a></li>
-<li>Repositories: <a href="https://github.com/intisor/iwe-oja" target="_blank" rel="noopener">intisor/iwe-oja ↗</a>, <a href="https://github.com/intisor/oja-prices" target="_blank" rel="noopener">intisor/oja-prices ↗</a>, <a href="https://github.com/intisor/koraloop" target="_blank" rel="noopener">intisor/koraloop ↗</a></li>
+<li>Companion price feed: <a href="eloni.html">Eloni (formerly oja-prices) →</a></li>
+<li>Repositories: <a href="https://github.com/intisor/iwe-oja" target="_blank" rel="noopener">intisor/iwe-oja ↗</a>, <a href="https://github.com/intisor/koraloop" target="_blank" rel="noopener">intisor/koraloop ↗</a></li>
 </ul>
                 </div>
             </section>
 
             <nav class="article-nav" aria-label="Case study navigation">
                 <a href="sitepulse.html">← SitePulse MEP</a>
-                <a href="amsa.html">Next: AMSA Reporting →</a>
+                <a href="eloni.html">Next: Eloni →</a>
             </nav>
         </div>
     </main>

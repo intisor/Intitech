@@ -1,10 +1,10 @@
 ---
 slug: iwe-oja
-title: Iwe Oja & Oja Prices
-seoTitle: Iwe Oja · Voice-First Market Ledger & Open Commodity Feed · INTITECH
-description: Python FastAPI and faster-whisper voice-to-ledger service for Nigerian market traders in English, Pidgin, and Yoruba, paired with oja-prices open commodity feed and WER evaluation harness.
+title: Iwe Oja
+seoTitle: Iwe Oja · Voice-First Market Trader Ledger · INTITECH
+description: Python FastAPI and faster-whisper voice-to-ledger service for Nigerian market traders in English, Pidgin, and Yoruba, with a WER evaluation harness and non-hallucination sync contracts.
 headline: Voice-first market bookkeeping built for Pidgin, Yoruba, and noisy stalls.
-lede: Market traders will not tap 12 dropdowns while customers wait, and they will abandon any app that silently mishears 15k as 50k. Iwe Oja tests the hardest risk first: a Python FastAPI + faster-whisper pipeline with strict non-hallucination guarantees, paired with the open oja-prices commodity feed.
+lede: Market traders will not tap 12 dropdowns while customers wait, and they will abandon any app that silently mishears 15k as 50k. Iwe Oja tests the hardest risk first: a Python FastAPI + faster-whisper pipeline with strict non-hallucination guarantees and offline two-phone merge contracts.
 constraints:
   - code-switched English, Pidgin & Yoruba
   - noisy open-air markets
@@ -15,12 +15,12 @@ surface: Python FastAPI · PWA · Static Feed
 data: faster-whisper · Pydantic · SQLite
 statusLabel: Live
 statusClass: live
-statusNote: "[ojaprices.intitech.dev ↗](https://ojaprices.intitech.dev)"
+statusNote: "[iweoja.intitech.dev ↗](https://iweoja.intitech.dev)"
 ogImage: work.png
 prevSlug: sitepulse
 prevTitle: SitePulse MEP
-nextSlug: amsa
-nextTitle: AMSA Reporting
+nextSlug: eloni
+nextTitle: Eloni
 ---
 
 ## 01 / Reality
@@ -31,7 +31,7 @@ Before building a full mobile UI, Iwe Oja isolated the single fatal technical ri
 
 ## 02 / System Architecture
 
-The Python backend (`iwe-oja/server/`) exposes a stateless **FastAPI** `POST /parse` endpoint backed by **faster-whisper (int8 CPU)** and strict **Pydantic** contracts (`server/app/models.py`). Alongside it, **oja-prices** (`ojaprices.intitech.dev`) compiles a static SQLite-backed Nigerian commodity price feed, and **KoraLoop** captures lightweight local-first user feedback.
+The Python backend (`iwe-oja/server/`) exposes a stateless **FastAPI** `POST /parse` endpoint backed by **faster-whisper (int8 CPU)** and strict **Pydantic** contracts (`server/app/models.py`). It consumes open-market sanity bounds from **[Eloni](eloni.html)** (formerly `oja-prices`), while **KoraLoop** captures lightweight local-first feedback.
 
 <figure class="figure">
 <svg viewBox="0 0 640 235" role="img" aria-label="Iwe Oja System Architecture: Voice clip to FastAPI and faster-whisper, rule extractor, Pydantic confidence validator, human review card, and companion oja-prices static feed.">
@@ -77,7 +77,7 @@ The Python backend (`iwe-oja/server/`) exposes a stateless **FastAPI** `POST /pa
   <text x="271" y="199" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">WER · Field Acc · Full-Entry Acc</text>
 
   <rect x="404" y="148" width="224" height="62" rx="4" fill="var(--surface, #fff)" stroke="var(--rule-strong)" stroke-width="1.1"/>
-  <text x="516" y="170" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">oja-prices &amp; KoraLoop</text>
+  <text x="516" y="170" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Eloni &amp; KoraLoop</text>
   <text x="516" y="186" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">SQLite commodity price snapshots</text>
   <text x="516" y="199" text-anchor="middle" fill="var(--faint)" font-family="ui-monospace, monospace" font-size="8">Local-first feedback &amp; alias engine</text>
 
@@ -133,7 +133,7 @@ The strictest invariant in `server/app/models.py` is that **a field the speaker 
 | :--- | :--- | :--- |
 | FastAPI `/parse` + Pydantic extraction & merge invariants | Implemented | 26/26 `unittest` passing (`0.049s`) |
 | 10-clip EN / Pidgin / Yoruba WER harness | Implemented | `eval/phrases.json`, `transcribe.py`, `score.mjs` |
-| `oja-prices` open Nigerian commodity price feed | Implemented | Live at `ojaprices.intitech.dev` |
+| [Eloni](eloni.html) open-market sanity feed (formerly `oja-prices`) | Live | `ojaprices.intitech.dev` |
 | `KoraLoop` local-first feedback & alias engine | Implemented | `github.com/intisor/koraloop` |
 | Live market audio benchmark report (`eval/report.md`) | <span class="target">Target</span> | Field audio recording pending |
 
@@ -145,5 +145,5 @@ The strictest invariant in `server/app/models.py` is that **a field the speaker 
 ## 06 / Links
 
 - Live PWA & API: [iweoja.intitech.dev ↗](https://iweoja.intitech.dev)
-- Live commodity feed: [ojaprices.intitech.dev ↗](https://ojaprices.intitech.dev)
-- Repositories: [intisor/iwe-oja ↗](https://github.com/intisor/iwe-oja), [intisor/oja-prices ↗](https://github.com/intisor/oja-prices), [intisor/koraloop ↗](https://github.com/intisor/koraloop)
+- Companion price feed: [Eloni (formerly oja-prices) →](eloni.html)
+- Repositories: [intisor/iwe-oja ↗](https://github.com/intisor/iwe-oja), [intisor/koraloop ↗](https://github.com/intisor/koraloop)

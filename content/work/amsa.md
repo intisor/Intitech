@@ -17,8 +17,8 @@ statusLabel: Internal
 statusClass: internal
 statusNote: "deployed across 50+ units"
 ogImage: work-amsa.png
-prevSlug: iwe-oja
-prevTitle: Iwe Oja
+prevSlug: eloni
+prevTitle: Eloni
 nextSlug: lendloop
 nextTitle: LendLoop
 ---
