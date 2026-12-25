@@ -28,14 +28,14 @@ Execute **1–2 per day** rather than blasting all 8 at once. Every listing link
 
 | # | Platform | Target Apps | Why It Matters | Exact Action |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Google Search Console** | `intitech.dev`, `zikfash.com`, `viidii.app`, `ojaprices.intitech.dev` | Direct indexing + favicon refresh | Submit `sitemap.xml` + click **Request Indexing** on homepage & `/work/`. |
-| 2 | **Dev.to** (`dev.to`) | `intitech.dev/work/*` | High-DA dev backlinks + AI citations | Republish 3 deep technical posts with canonical URL pointing to `intitech.dev`: (1) ZikFash offline-first idempotent replay, (2) Eloni channel-separated food pricing, (3) LendLoop HMAC-SHA256 + server-side RBAC. |
-| 3 | **Substack** (`intitech.substack.com`) | All flagship apps | Owns audience + indexed essays | Cross-post the Human-Fault Tolerance & "Paper vs Rigid Software" essays linking directly to `zikfash.com`, `viidii.app`, `iweoja.intitech.dev`. |
-| 4 | **Product Hunt** (`producthunt.com`) | **ZikFash**, **VIIDII**, **ChatLasso** | Strong DA backlink + founder visibility | Launch **ChatLasso** (local-first AI exporter) first as a clean warm-up, then **VIIDII** / **ZikFash**. |
-| 5 | **AlternativeTo** (`alternativeto.net`) | **ZikFash**, **VIIDII**, **ChatLasso**, **SmallURL** | Ranks for "alternative to X" & heavily cited by LLMs | List SmallURL (Bitly alt), ChatLasso (AI export alt), ZikFash (tailor notebook alt), VIIDII (Zoom/attendance alt). |
-| 6 | **SaaSHub** (`saashub.com`) | **ZikFash**, **VIIDII**, **Eloni** | Free do-follow/indexed software comparison pages | Submit clean factual profile + screenshots + categories. |
-| 7 | **Peerlist** (`peerlist.io`) | `intitech.dev`, **ZikFash**, **VIIDII**, **SitePulse** | Strong recruiter/founder discovery network | Create verified developer profile mirroring `github.com/intisor` projects & case studies. |
-| 8 | **Crunchbase** (`crunchbase.com`) | **Zikfash Technologies (`RC - 9755589`)** | Authoritative entity signal for Google Knowledge Graph & grants | Add CAC entity details, founder profile (`Abdulawwal Intisor`), `zikfash.com`, and `intitech.dev`. |
+| 1 | **Google Search Console** | `intitech.dev`, `zikfash.com`, `viidii.app`, `ojaprices.intitech.dev` | Direct indexing + favicon refresh | **DONE** — `sc-domain:intitech.dev`, `sc-domain:zikfash.com`, `sc-domain:viidii.app` verified; `sitemap.xml` submitted by user. |
+| 2 | **Dev.to** (`dev.to`) | `intitech.dev/work/*` | High-DA dev backlinks + AI citations | **DONE** — Profile live: `https://dev.to/intitech` (next: republish 3 deep technical posts with canonical URLs). |
+| 3 | **Substack** (`intitech.substack.com`) | All flagship apps | Owns audience + indexed essays | **DONE** — Profile live: `https://substack.com/@intitech` · Publication: `https://intitech.substack.com/`. |
+| 4 | **Product Hunt** (`producthunt.com`) | **ZikFash**, **VIIDII**, **ChatLasso** | Strong DA backlink + founder visibility | **DONE** — Profile live: `https://www.producthunt.com/@abdulawwal_intisor_intitech_` (next: warm-up launch). |
+| 5 | **AlternativeTo** (`alternativeto.net`) | **ZikFash**, **VIIDII**, **ChatLasso**, **SmallURL** | Ranks for "alternative to X" & heavily cited by LLMs | **DONE (Normal queue)** — `https://alternativeto.net/software/zikfash/` (icon + dashboard screenshot uploaded). |
+| 6 | **SaaSHub** (`saashub.com`) | **ZikFash**, **VIIDII**, **Eloni** | Free do-follow/indexed software comparison pages | **DONE (Pending approval)** — `https://www.saashub.com/zikfash` (8 competitors, 9 categories). |
+| 7 | **Peerlist** (`peerlist.io`) | `intitech.dev`, **ZikFash**, **VIIDII**, **SitePulse** | Strong recruiter/founder discovery network | **DONE** — Profile live: `https://peerlist.io/intitech07`. |
+| 8 | **Crunchbase** (`crunchbase.com`) | **Zikfash Technologies (`RC - 9755589`)** | Authoritative entity signal for Google Knowledge Graph & grants | **DONE** — Org: `https://www.crunchbase.com/organization/zikfash-technologies` · Founder: `https://www.crunchbase.com/person/intisor-abdulawwal`. |
 
 ---
 
