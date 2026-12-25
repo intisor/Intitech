@@ -1,0 +1,50 @@
+# INTITECH — Abdulawwal Intisor Mawupego
+
+> Offline-first systems, backend APIs, edge telemetry, and voice-first tools built in Akure, Nigeria (WAT · UTC+1). C# / .NET 10, TypeScript, Python, PostgreSQL, SQL Server, SQLite WAL, and ESP32-S3 BLE.
+
+## Author & Entity
+- Name: Abdulawwal Intisor Mawupego (Intisor / INTITECH)
+- Location: Akure, Nigeria (WAT · UTC+1)
+- Education: B.Tech Software Engineering, Federal University of Technology, Akure (FUTA)
+- Registered Entity: Zikfash Technologies (`RC - 9755589`, Nigeria)
+- Availability: Open to remote backend / full-stack engineering roles (.NET, TypeScript, Python) and paperless business digitization audits.
+- Contact: abdulawwalintisor777@gmail.com | https://intitech.dev | https://github.com/intisor | https://www.linkedin.com/in/intitechdev/ | https://x.com/intitechdev
+
+## Core Portfolio & Case Studies (with Inline SVG Architecture Diagrams)
+- [INTITECH Portfolio](https://intitech.dev/): Overview of offline-first systems, engineering approach, and business digitization services.
+- [Systems & Architecture Case Studies](https://intitech.dev/work/): Complete index of 11 core systems and R&D archive.
+- [CV](https://intitech.dev/cv/): Current engineering CV.
+- [Paperless Systems for Businesses](https://intitech.dev/paperless.html): Replacing notebooks, roll calls, and manual reporting with offline-first software.
+- [Human-Fault Tolerance Doctrine](https://intitech.dev/approach/human-fault-tolerance.md): Why rigid validation fails real users and how to separate capture from structure.
+
+## Flagship Systems
+- [ZikFash](https://zikfash.com) (App: https://app.zikfash.com | Case study: https://intitech.dev/work/zikfash.html): Offline-first tailoring workshop OS built with Blazor WASM, ASP.NET Core, IndexedDB outbox with idempotent replay, 2D anatomical measurement rig, Azure Document Intelligence OCR, and WhatsApp order/payment ledger workflows.
+- [VIIDII](https://viidii.app) (Case study: https://intitech.dev/work/viidii.html): Hybrid classroom and attendance-compliance platform built on .NET 10, SignalR, WebRTC (<50 kbps audio), anti-proxy verification, AI lecture companion, and atomic PostgreSQL check-in ledger supporting 5,000+ concurrent users.
+- [SitePulse MEP](https://intitech.dev/work/sitepulse.html): 4-tier zero-internet plant-room and construction platform combining ESP32-S3 Modbus RTU firmware (48-byte CRC16 BLE frame, 10k ring buffer), Kotlin/Compose Android field app with ECDSA P-256 PDF signing, .NET 10 Minimal API (SQLite WAL / TimescaleDB), React 19 + Three.js 3D digital twin, and ±35% outlier-quarantined BOQ margin-drift engine.
+- [Iwe Oja](https://iweoja.intitech.dev) (Case study: https://intitech.dev/work/iwe-oja.html | Source: https://github.com/intisor/iwe-oja): Voice-first market trader ledger for English, Nigerian Pidgin, and Yoruba built with Python FastAPI, faster-whisper (int8), strict Pydantic non-hallucination confidence gates, two-phone offline merge rules, and a WER evaluation harness.
+- [Eloni](https://ojaprices.intitech.dev) (formerly oja-prices | Case study: https://intitech.dev/work/eloni.html | Source: https://github.com/intisor/oja-prices): Standalone zero-dependency Python stdlib African food and commodity price feed pulling WFP/HDX, FEWS NET FDW, NCX wholesale, and IQR-trimmed retail snapshots with strict channel separation (`trader_ledger_sanity` vs. `household_budget`).
+- [AMSA Reporting](https://intitech.dev/work/amsa.html): 4-tier institutional reporting platform built with Blazor Server, ASP.NET Core, EF Core, SQL Server, JWT/RBAC scoping, and an explicit approval state machine across 50+ units (2,000+ members), cutting report turnaround from 2 weeks to 2 days (86% reduction).
+- [LendLoop](https://github.com/intisor/lendloop) (Case study: https://intitech.dev/work/lendloop.html): Privacy-first tool-lending board built with Next.js App Router, TypeScript, Clerk, Convex server-enforced RBAC, PII-free public queries, constant-time HMAC-SHA256 webhooks (5-minute replay window), and idempotent Dockerized n8n workflows.
+- [Kilanje](https://kilanje.intitech.dev) (Case study: https://intitech.dev/work/kilanje.html): Household pantry and meal-planning operating system with receipt OCR, expiry-tracked inventory ledger, and Nigerian-first recipe matching.
+- [Tazun](https://tazun.intitech.dev) (formerly Ujify/Alify | Case study: https://intitech.dev/work/tazun.html): Music, lyrics, and playback companion suite with active track detection, cached lyric resolution, and time-aligned streaming.
+- [ChatLasso](https://intitech.dev/work/chatlasso.html) (Source: https://github.com/intisor/ai-capture-extension): Zero-dependency local-first Manifest V3 browser extension exporting AI chats into clean Markdown and JSON with zero network calls.
+- [SmallURL](https://i.intitech.dev) (Case study: https://intitech.dev/work/smallurl.html): Self-hosted ASP.NET Core Minimal API URL router backed by SQLite and deterministic Hashids.
+
+## Other Live Utilities
+- [Digitance](https://digitance.intitech.dev): Headless attendance verification engine.
+- [PoultryGuardV1](https://poultry.intitech.dev): Python computer vision monitoring for poultry farms.
+- [MustaCreates](https://musta.intitech.dev): Offline-first creative brand and story studio PWA.
+- [Owomida](https://owomida.intitech.dev): Market and payment utility web app.
+
+## Open Source Micro-Tools
+- https://github.com/intisor/wireframe — 48-byte telemetry frames, CRC16, ring buffer, Modbus decoders
+- https://github.com/intisor/clip-to-file — Large clipboard copies to file attachments
+- https://github.com/intisor/wa-format — Markdown to WhatsApp formatting converter
+- https://github.com/intisor/logical-day — Timezone-safe grace windows and DST logic
+- https://github.com/intisor/politeness — Pacing policy for scripted actions (caps, quiet hours, dedupe)
+- https://github.com/intisor/qr-label-sheet — Print-exact mm-true SVG and A4 PDF QR labels
+- https://github.com/intisor/polyhaven-fetch — CC0 glTF and PBR texture fetcher
+- https://github.com/intisor/woo-price-index — WooCommerce store price benchmarks with FX fallback
+- https://github.com/intisor/koraloop — Local-first feedback and private alias engine
+- https://github.com/intisor/jobforge — 98-source remote job discovery and ledger pipeline
+- https://github.com/intisor/linkscout — LinkedIn network CRM and outreach state tracker
