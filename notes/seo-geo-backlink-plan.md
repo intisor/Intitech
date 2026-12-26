@@ -80,3 +80,31 @@ Execute **1–2 per day** rather than blasting all 8 at once. Every listing link
 - **ZikFash logo on SaaSHub:** uploaded & saved at `https://www.saashub.com/manage/zikfash/images`
 - **Eloni on SaaSHub:** paused by SaaSHub pending-submission cap until ZikFash or VIIDII is approved.
 - **ZikFash logo on Crunchbase:** blocked by Cloudflare Turnstile on edit page; upload manually when convenient.
+
+---
+
+## 6. Ranking #1 Playbook for `"intitech"` and `"intisor"` (Wave 2 Articles & High-DR Syndication)
+
+To beat unrelated entities (`inti-tech.com`, `intitech.us`, and the `intisor` nasyid music group), publish original, deeply technical engineering articles pairing the exact entity string **`Intisor Abdulawwal (INTITECH)`** with `https://intitech.dev/` and real GitHub repos. Avoid spammy link farms; stick to high-DR developer & publishing platforms that Google and LLMs already cite.
+
+### Ready-to-Publish Wave 2 Drafts (`notes/geo-posts/`)
+4. `04-geo-ledger-west-africa-offline-location.md` (Canonical: `https://intitech.dev/`)
+   - Keywords: offline-first location intelligence, West Africa Geo-Ledger, H3 spatial grid, ghost landmarks, progressive disclosure.
+5. `05-viidii-acoustic-gps-presence-verification.md` (Canonical: `https://intitech.dev/work/viidii.html`)
+   - Keywords: acoustic attendance verification, CGNAT geofencing, `.NET 10`, anti-proxy attendance.
+6. `06-owomida-client-side-pdf-kobo-ledger.md` (Canonical: `https://owomida.intitech.dev/`)
+   - Keywords: client-side PDF parsing, Nigerian bank statement parser, integer kobo math, `pdfjs-dist`, zero-upload fintech.
+7. `07-scrooge-zero-token-connector-qa-agent.md` (Canonical: `https://github.com/intisor/scrooge`)
+   - Keywords: Fly.io Sprites, zero-token connectors, Playwright adversarial QA, Hack-mas 2026.
+
+### Best Free High-DR Syndication Targets (Always Set `canonical_url`!)
+| Platform | DR / Signal | What to Post |
+| :--- | :--- | :--- |
+| **DEV.to** (`dev.to/intitech`) | Very High (already cited in Google AI Overview) | Posts `04`–`07` with exact frontmatter `canonical_url` |
+| **Hashnode** (`hashnode.com`) | High (already cited in Google AI Overview) | Cross-post `01`–`07` with canonical URLs set in post settings |
+| **Substack** (`intitech.substack.com`) | High + owned email list | Cross-post `04`–`07` |
+| **Medium** (`medium.com`) | Very High DA (canonical import tool) | Use `Import a story` on `01`–`07` (auto-sets `rel=canonical`) |
+| **HackerNoon** | High DA + tech authority | Submit `04` (Geo-Ledger) and `07` (Scrooge zero-token connectors) |
+| **Reddit** (`r/dotnet`, `r/offlinefirst`, `r/selfhosted`, `r/webdev`) | High LLM/Perplexity citation weight | Native summary + honest trade-offs + link to full article (no drop-and-run spam) |
+| **Indie Hackers / Show HN** | High founder & developer authority | One focused launch post per flagship app (`Eloni`, `Owomida`, `Scrooge`) |
+
