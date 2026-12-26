@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloudflare was quietly telling Google's AI to leave my site · INTITECH notes</title>
+    <meta name="description" content="My repo robots.txt only said Allow: /. Meanwhile Cloudflare Managed robots.txt was injecting ai-train=no at the edge across intitech.dev and zikfash.com.">
+    <link rel="canonical" href="https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html">
+    <link rel="alternate" type="application/rss+xml" title="INTITECH notes" href="feed.xml">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#faf9f5">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="INTITECH">
+    <meta property="og:title" content="Cloudflare was quietly telling Google's AI to leave my site">
+    <meta property="og:description" content="I spent a whole day tuning SEO and llms.txt while the edge quietly bounced AI fetchers. Check what Cloudflare actually serves, not just what is in git.">
+    <meta property="og:url" content="https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html">
+    <meta property="og:image" content="https://intitech.dev/assets/og/notes.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-12-26">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@intitechdev">
+    <meta name="twitter:image" content="https://intitech.dev/assets/og/notes.png">
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="notes.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://intitech.dev/#person",
+          "name": "Abdulawwal Intisor Mawupego",
+          "url": "https://intitech.dev",
+          "jobTitle": "Software Engineer"
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html#post",
+          "url": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html",
+          "headline": "Cloudflare was quietly telling Google's AI to leave my site",
+          "description": "How Cloudflare Managed robots.txt silently blocked AI crawlers even when git only had Allow: /, and the exact four bot_management flags that fixed it.",
+          "datePublished": "2026-12-26",
+          "dateModified": "2026-12-26",
+          "author": { "@id": "https://intitech.dev/#person" },
+          "publisher": { "@id": "https://intitech.dev/#person" },
+          "isPartOf": { "@id": "https://intitech.dev/notes/#blog" },
+          "mainEntityOfPage": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "INTITECH", "item": "https://intitech.dev/" },
+            { "@type": "ListItem", "position": 2, "name": "Notes", "item": "https://intitech.dev/notes/" },
+            { "@type": "ListItem", "position": 3, "name": "Cloudflare AI block", "item": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html" }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="mark" viewBox="0 0 24 24">
+            <path d="M4.6 20.4 3.9 7.4A1.6 1.6 0 0 1 5.5 5.7h13a1.6 1.6 0 0 1 1.6 1.7l-.7 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M5.2 8.2c1.8-1 4.2-1.6 6.8-1.6s5 .6 6.8 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M12 6.8v12.9" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1.6"/>
+        </symbol>
+    </svg>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="../index.html">
+                <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+                <span class="brand-name">INTITECH</span>
+                <span class="brand-sub">Systems</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <a href="../work/index.html">Systems</a>
+                <a href="../about.html">About</a>
+                <a href="../notes/" aria-current="page">Notes</a>
+                <a class="nav-cta" href="../paperless.html#audit">Work with me</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap page-head">
+            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="./">Notes</a> / N-04</p>
+            <h1>Cloudflare was quietly telling Google's AI to leave my site.</h1>
+            <p class="lede">
+                I spent a whole day building <code>llms.txt</code>, wiring up 22 <code>sameAs</code> links,
+                checking HTTP 200s, and celebrating a 100/100 score in my own monitor. Then a Google-Extended
+                fetcher tried to read <code>intitech.dev</code> and got bounced at the door.
+            </p>
+            <p class="constraint-line">
+                <span class="constraint-label">N-04</span>
+                <span>26 Dec 2026</span>
+                <span>Cloudflare</span>
+                <span>robots.txt</span>
+                <span>GEO</span>
+            </p>
+        </div>
+
+        <article class="wrap case-body notes-body">
+            <h2>What my repo showed</h2>
+            <p>
+                Inside git, my <code>robots.txt</code> was four boring lines:
+            </p>
+            <pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://intitech.dev/sitemap.xml</code></pre>
+            <p>
+                Even my own SEO checker marked <code>robots_txt</code> green because it only verified the file
+                returned <code>200 OK</code> and did not look like an HTML fallback page. Everything looked fine
+                from the repo side, which is the exact trap.
+            </p>
+
+            <h2>What the edge was actually serving</h2>
+            <p>
+                When we fetched the live <code>robots.txt</code> across all eight domains instead of trusting git,
+                seven of them had Cloudflare's managed policy injected right at the top:
+                <code>intitech.dev</code>, <code>zikfash.com</code>, and every subdomain under
+                <code>*.intitech.dev</code>. Only <code>viidii.app</code> was clean.
+            </p>
+            <p>
+                Checking <code>GET /zones/{id}/bot_management</code> showed why:
+            </p>
+            <pre><code>"ai_training": "disallow",
+"ai_user": "only_on_ad_pages",
+"is_robots_txt_managed": true,
+"bot_preference_sync_enabled": true</code></pre>
+            <p>
+                I never manually typed a <code>Google-Extended</code> block anywhere. Cloudflare injected it at
+                the edge for both zones. So while I was out trying to make my portfolio easier for search and AI
+                engines to cite, my own CDN was telling them not to touch it. ngl, pretty funny once I saw it.
+            </p>
+
+            <h2>The four flags that fixed all seven domains</h2>
+            <p>
+                A single <code>PUT /zones/{id}/bot_management</code> on <code>intitech.dev</code> and
+                <code>zikfash.com</code> cleared every subdomain at once:
+            </p>
+            <pre><code>{
+  "ai_bots_protection": "disabled",
+  "content_bots_protection": "disabled",
+  "crawler_protection": "disabled",
+  "ai_training": "disabled",
+  "ai_search": "disabled",
+  "ai_user": "disabled",
+  "is_robots_txt_managed": false,
+  "bot_preference_sync_enabled": false
+}</code></pre>
+            <p>
+                Re-fetching all eight live <code>robots.txt</code> files with a cache-buster confirmed
+                <code>managed=false</code> and <code>ai_blocked=false</code> everywhere.
+            </p>
+
+            <h2>The trade-off</h2>
+            <p>
+                If you want AI scrapers blocked from training on your site, Cloudflare's default is doing its job.
+                Just know that it also silently overrides the clean mental model of "my <code>robots.txt</code>
+                in git is what crawlers see." If your goal is being found and cited in AI search, always inspect
+                the response bytes from the live edge, not the file sitting in your repo.
+            </p>
+
+            <nav class="article-nav" aria-label="Notes navigation">
+                <a href="hash-is-a-receipt.html">← N-03 · A hash is a receipt</a>
+                <a href="./">All notes →</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>INTITECH · Abdulawwal Intisor Mawupego · Akure, Nigeria</span>
+            <nav aria-label="Footer">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../intisor.html">Intisor</a>
+                <a href="../work/index.html">Systems</a>
+                <a href="feed.xml">RSS</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.querySelector('.nav-toggle');
+        const nav = document.getElementById('site-nav');
+        if (btn && nav) {
+            btn.addEventListener('click', () => {
+                const open = nav.classList.toggle('open');
+                btn.setAttribute('aria-expanded', String(open));
+            });
+        }
+    </script>
+</body>
+</html>
