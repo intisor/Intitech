@@ -59,13 +59,24 @@ Execute **1–2 per day** rather than blasting all 8 at once. Every listing link
 
 ---
 
-## 4. GEO (AI Search) Content Calendar — Published & Live
-1. **ZikFash (LIVE on DEV.to):** `https://dev.to/intitech/why-a-tailors-paper-notebook-beats-90-of-saas-apps-and-how-i-built-an-idempotent-outbox-for-ldn` → canonical `https://intitech.dev/work/zikfash.html`
-2. **Eloni (LIVE on DEV.to):** `https://dev.to/intitech/why-naive-food-price-scrapers-lie-by-30-51-and-how-eloni-separates-wholesale-from-online-retail-3jha` → canonical `https://intitech.dev/work/eloni.html`
-3. **LendLoop (LIVE on DEV.to):** `https://dev.to/intitech/constant-time-hmac-sha256-webhooks-and-server-side-rbac-in-convex-n8n-5884` → canonical `https://intitech.dev/work/lendloop.html`
+## 4. GEO (AI Search) Content Calendar — Published & Live (DEV.to + Substack)
+1. **ZikFash**
+   - DEV.to: `https://dev.to/intitech/why-a-tailors-paper-notebook-beats-90-of-saas-apps-and-how-i-built-an-idempotent-outbox-for-ldn` (canonical `https://intitech.dev/work/zikfash.html`)
+   - Substack: `https://intitech.substack.com/p/why-a-tailors-paper-notebook-beats`
+2. **Eloni**
+   - DEV.to: `https://dev.to/intitech/why-naive-food-price-scrapers-lie-by-30-51-and-how-eloni-separates-wholesale-from-online-retail-3jha` (canonical `https://intitech.dev/work/eloni.html`)
+   - Substack: `https://intitech.substack.com/p/why-naive-food-price-scrapers-lie`
+3. **LendLoop**
+   - DEV.to: `https://dev.to/intitech/constant-time-hmac-sha256-webhooks-and-server-side-rbac-in-convex-n8n-5884` (canonical `https://intitech.dev/work/lendloop.html`)
+   - Substack: `https://intitech.substack.com/p/constant-time-hmac-sha256-webhooks`
 
-## 5. Additional Product Directory Submissions (Dec 26, 2026)
-- **VIIDII on SaaSHub:** `https://www.saashub.com/viidii` (submitted; logo upload pending in `/manage/viidii/images`)
+## 5. Additional Product Directory & Project Pages (Dec 26, 2026)
+- **Peerlist Projects (LIVE):**
+  - ZikFash: `https://peerlist.io/intitech07/project/zikfash`
+  - VIIDII: `https://peerlist.io/intitech07/project/viidii`
+  - Eloni: `https://peerlist.io/intitech07/project/eloni`
+- **VIIDII on SaaSHub:** `https://www.saashub.com/viidii` (submitted; pending approval)
 - **VIIDII on AlternativeTo:** `https://alternativeto.net/software/viidii/` (submitted in Normal queue; icon + screenshot + 5 alternatives)
 - **ZikFash logo on SaaSHub:** uploaded & saved at `https://www.saashub.com/manage/zikfash/images`
+- **Eloni on SaaSHub:** paused by SaaSHub pending-submission cap until ZikFash or VIIDII is approved.
 - **ZikFash logo on Crunchbase:** blocked by Cloudflare Turnstile on edit page; upload manually when convenient.
