@@ -633,11 +633,16 @@ h3 {
 
 @media (min-width: 760px) {
     .pattern {
-        padding: 1.5rem 1.75rem 0 0;
-        border-bottom: 0;
+        padding: 1.5rem 1.75rem;
+        border-bottom: 1px solid var(--rule);
         border-right: 1px solid var(--rule);
     }
 
+    .pattern:nth-child(3n + 1) {
+        padding-left: 0;
+    }
+
+    .pattern:nth-child(3n),
     .pattern:last-child {
         border-right: 0;
         padding-right: 0;
