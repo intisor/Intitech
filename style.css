@@ -618,6 +618,7 @@ h3 {
 .patterns {
     display: grid;
     border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
 }
 
 @media (min-width: 760px) {
@@ -629,6 +630,10 @@ h3 {
 .pattern {
     padding-block: 1.4rem;
     border-bottom: 1px solid var(--rule);
+}
+
+.pattern:last-child {
+    border-bottom: 0;
 }
 
 @media (min-width: 760px) {
@@ -646,6 +651,11 @@ h3 {
     .pattern:last-child {
         border-right: 0;
         padding-right: 0;
+    }
+
+    .pattern:nth-child(3n + 1):nth-last-child(-n + 3),
+    .pattern:nth-child(3n + 1):nth-last-child(-n + 3) ~ .pattern {
+        border-bottom: 0;
     }
 }
 
