@@ -446,6 +446,10 @@ h3 {
     margin-bottom: 1.9rem;
 }
 
+.constraint-line + .hero-actions {
+    margin-top: 1.4rem;
+}
+
 .constraints {
     font-family: var(--mono);
     font-size: 0.7rem;
