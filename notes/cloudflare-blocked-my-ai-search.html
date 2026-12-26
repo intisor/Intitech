@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cloudflare was quietly telling Google's AI to leave my site · INTITECH notes</title>
+    <title>Cloudflare was quietly telling Google's AI to leave my site · INTITECH Notes</title>
     <meta name="description" content="My repo robots.txt only said Allow: /. Meanwhile Cloudflare Managed robots.txt was injecting ai-train=no at the edge across intitech.dev and zikfash.com.">
     <link rel="canonical" href="https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html">
-    <link rel="alternate" type="application/rss+xml" title="INTITECH notes" href="feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="INTITECH Notes" href="feed.xml">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
 
@@ -17,7 +17,6 @@
     <meta property="og:description" content="I spent a whole day tuning SEO and llms.txt while the edge quietly bounced AI fetchers. Check what Cloudflare actually serves, not just what is in git.">
     <meta property="og:url" content="https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html">
     <meta property="og:image" content="https://intitech.dev/assets/og/notes.png">
-    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="article:published_time" content="2026-12-26">
@@ -38,15 +37,14 @@
           "@type": "Person",
           "@id": "https://intitech.dev/#person",
           "name": "Abdulawwal Intisor Mawupego",
-          "url": "https://intitech.dev",
-          "jobTitle": "Software Engineer"
+          "url": "https://intitech.dev"
         },
         {
           "@type": "BlogPosting",
           "@id": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html#post",
           "url": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html",
           "headline": "Cloudflare was quietly telling Google's AI to leave my site",
-          "description": "How Cloudflare Managed robots.txt silently blocked AI crawlers even when git only had Allow: /, and the exact four bot_management flags that fixed it.",
+          "description": "How Cloudflare Managed robots.txt silently blocked AI crawlers even when git only had Allow: /, and the exact bot_management flags that fixed it.",
           "datePublished": "2026-12-26",
           "dateModified": "2026-12-26",
           "author": { "@id": "https://intitech.dev/#person" },
@@ -97,61 +95,60 @@
 
     <main id="main">
         <div class="wrap page-head">
-            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="./">Notes</a> / N-04</p>
+            <p class="breadcrumb"><a href="../index.html">INTITECH</a> / <a href="./">Notes</a> / Cloudflare AI block</p>
             <h1>Cloudflare was quietly telling Google's AI to leave my site.</h1>
-            <p class="lede">
-                I spent a whole day building <code>llms.txt</code>, wiring up 22 <code>sameAs</code> links,
-                checking HTTP 200s, and celebrating a 100/100 score in my own monitor. Then a Google-Extended
-                fetcher tried to read <code>intitech.dev</code> and got bounced at the door.
-            </p>
             <p class="constraint-line">
-                <span class="constraint-label">N-04</span>
-                <span>26 Dec 2026</span>
-                <span>Cloudflare</span>
-                <span>robots.txt</span>
-                <span>GEO</span>
+                <span class="constraint-label">26 Dec 2026</span>
+                <span>2 min read</span>
+                <span>SEO / GEO</span>
+                <span>Debugging</span>
             </p>
         </div>
 
-        <article class="wrap case-body notes-body">
-            <h2>What my repo showed</h2>
+        <article class="wrap notes-body notes-article">
+            <div class="notes-tldr">
+                <strong>TL;DR</strong>
+                Even if your <code>robots.txt</code> in git only says <code>Allow: /</code>, Cloudflare Managed
+                <code>robots.txt</code> can silently inject <code>ai-train=no</code> / <code>Google-Extended</code>
+                blocks at the edge. Flipping <code>is_robots_txt_managed: false</code>,
+                <code>ai_training: "disabled"</code>, <code>ai_user: "disabled"</code>, and
+                <code>bot_preference_sync_enabled: false</code> via <code>PUT /zones/{id}/bot_management</code>
+                fixed all seven affected domains immediately.
+            </div>
+
+            <h2>The setup</h2>
             <p>
-                Inside git, my <code>robots.txt</code> was four boring lines:
+                I spent a full day tuning SEO and GEO across my sites: <code>llms.txt</code>, 22
+                <code>sameAs</code> links, IndexNow CI, and a live scorecard checking every domain. On paper,
+                everything looked spotless.
+            </p>
+
+            <h2>What broke (and why my own check missed it)</h2>
+            <p>
+                A Google-Extended fetcher tried to read <code>intitech.dev</code> and got bounced with an explicit
+                opt-out. I checked my repo first and saw four boring lines:
             </p>
             <pre><code>User-agent: *
 Allow: /
 
 Sitemap: https://intitech.dev/sitemap.xml</code></pre>
             <p>
-                Even my own SEO checker marked <code>robots_txt</code> green because it only verified the file
-                returned <code>200 OK</code> and did not look like an HTML fallback page. Everything looked fine
-                from the repo side, which is the exact trap.
+                My own monitor had marked <code>robots_txt</code> green because it only checked for HTTP
+                <code>200 OK</code> and made sure the response was not HTML. It never checked the actual
+                directives Cloudflare served from the edge.
+            </p>
+            <p>
+                When I fetched the live <code>robots.txt</code> across eight domains, seven had Cloudflare's
+                managed policy injected at the top (<code>intitech.dev</code>, <code>zikfash.com</code>, and
+                every <code>*.intitech.dev</code> subdomain). Only <code>viidii.app</code> was clean.
             </p>
 
-            <h2>What the edge was actually serving</h2>
+            <h2>The fix</h2>
             <p>
-                When we fetched the live <code>robots.txt</code> across all eight domains instead of trusting git,
-                seven of them had Cloudflare's managed policy injected right at the top:
-                <code>intitech.dev</code>, <code>zikfash.com</code>, and every subdomain under
-                <code>*.intitech.dev</code>. Only <code>viidii.app</code> was clean.
-            </p>
-            <p>
-                Checking <code>GET /zones/{id}/bot_management</code> showed why:
-            </p>
-            <pre><code>"ai_training": "disallow",
-"ai_user": "only_on_ad_pages",
-"is_robots_txt_managed": true,
-"bot_preference_sync_enabled": true</code></pre>
-            <p>
-                I never manually typed a <code>Google-Extended</code> block anywhere. Cloudflare injected it at
-                the edge for both zones. So while I was out trying to make my portfolio easier for search and AI
-                engines to cite, my own CDN was telling them not to touch it. ngl, pretty funny once I saw it.
-            </p>
-
-            <h2>The four flags that fixed all seven domains</h2>
-            <p>
-                A single <code>PUT /zones/{id}/bot_management</code> on <code>intitech.dev</code> and
-                <code>zikfash.com</code> cleared every subdomain at once:
+                Checking <code>GET /zones/{id}/bot_management</code> showed <code>ai_training: "disallow"</code>,
+                <code>ai_user: "only_on_ad_pages"</code>, <code>is_robots_txt_managed: true</code>, and
+                <code>bot_preference_sync_enabled: true</code> on both zones. One
+                <code>PUT /zones/{id}/bot_management</code> cleared every subdomain at once:
             </p>
             <pre><code>{
   "ai_bots_protection": "disabled",
@@ -164,21 +161,20 @@ Sitemap: https://intitech.dev/sitemap.xml</code></pre>
   "bot_preference_sync_enabled": false
 }</code></pre>
             <p>
-                Re-fetching all eight live <code>robots.txt</code> files with a cache-buster confirmed
-                <code>managed=false</code> and <code>ai_blocked=false</code> everywhere.
+                Re-fetching all eight live <code>robots.txt</code> URLs with a cache-buster confirmed
+                <code>managed=false</code> and <code>ai_blocked=false</code> across the board.
             </p>
 
-            <h2>The trade-off</h2>
+            <h2>What I would do differently</h2>
             <p>
-                If you want AI scrapers blocked from training on your site, Cloudflare's default is doing its job.
-                Just know that it also silently overrides the clean mental model of "my <code>robots.txt</code>
-                in git is what crawlers see." If your goal is being found and cited in AI search, always inspect
-                the response bytes from the live edge, not the file sitting in your repo.
+                If you want AI scrapers blocked from training on your writing, Cloudflare's default is doing its
+                job. If you actually want search and AI tools to find and cite your work, never trust the
+                <code>robots.txt</code> sitting in git. Assert on the live bytes served by your CDN.
             </p>
 
             <nav class="article-nav" aria-label="Notes navigation">
-                <a href="hash-is-a-receipt.html">← N-03 · A hash is a receipt</a>
-                <a href="./">All notes →</a>
+                <a href="./">← All notes</a>
+                <a href="../about.html">About INTITECH →</a>
             </nav>
         </article>
     </main>

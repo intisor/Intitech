@@ -79,24 +79,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://intitech.dev/notes/attendance-proxy.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://intitech.dev/notes/measurement-books.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://intitech.dev/notes/hash-is-a-receipt.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://intitech.dev/work/zikfash.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>

@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Notes from the build · INTITECH</title>
-    <meta name="description" content="Three notes from working systems: offline attendance, tailoring measurements and tamper-evident records. The decision, the trade-off, and what is still a target.">
+    <title>Notes · INTITECH</title>
+    <meta name="description" content="Real debugging notes, architecture trade-offs, and field lessons from building offline-first software in Nigeria. No filler, no hype.">
     <link rel="canonical" href="https://intitech.dev/notes/">
-    <link rel="alternate" type="application/rss+xml" title="INTITECH notes" href="feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="INTITECH Notes" href="feed.xml">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#faf9f5">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="INTITECH">
-    <meta property="og:title" content="Notes from the build, INTITECH">
-    <meta property="og:description" content="Offline attendance, tailoring measurements, tamper-evident records. What changed, and what is still a target.">
+    <meta property="og:title" content="Notes · INTITECH">
+    <meta property="og:description" content="Real bugs, dead ends, fixes, and trade-offs from shipping offline-first software.">
     <meta property="og:url" content="https://intitech.dev/notes/">
     <meta property="og:image" content="https://intitech.dev/assets/og/notes.png">
-    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="INTITECH, Notes from the build">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@intitechdev">
+    <meta name="twitter:title" content="Notes · INTITECH">
+    <meta name="twitter:description" content="Real bugs, dead ends, fixes, and trade-offs from shipping offline-first software.">
     <meta name="twitter:image" content="https://intitech.dev/assets/og/notes.png">
 
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -38,38 +38,26 @@
           "@type": "Person",
           "@id": "https://intitech.dev/#person",
           "name": "Abdulawwal Intisor Mawupego",
-          "url": "https://intitech.dev",
-          "jobTitle": "Software Engineer"
+          "alternateName": ["Intisor Abdulawwal (INTITECH)", "Intisor", "INTITECH"],
+          "url": "https://intitech.dev/"
         },
         {
           "@type": "Blog",
           "@id": "https://intitech.dev/notes/#blog",
-          "name": "INTITECH notes",
+          "name": "INTITECH Notes",
           "url": "https://intitech.dev/notes/",
-          "description": "Notes from working systems: the decision, the trade-off, and the open target.",
+          "description": "Real debugging stories, architecture decisions, and honest trade-offs from shipping offline-first systems.",
           "publisher": { "@id": "https://intitech.dev/#person" },
           "blogPost": [
-            { "@id": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html#post" },
-            { "@id": "https://intitech.dev/notes/attendance-proxy.html#post" },
-            { "@id": "https://intitech.dev/notes/measurement-books.html#post" },
-            { "@id": "https://intitech.dev/notes/hash-is-a-receipt.html#post" }
+            { "@id": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html#post" }
           ]
         },
         {
           "@type": "CollectionPage",
           "@id": "https://intitech.dev/notes/#page",
           "url": "https://intitech.dev/notes/",
-          "name": "Notes from the build",
-          "isPartOf": { "@id": "https://intitech.dev/notes/#blog" },
-          "mainEntity": {
-            "@type": "ItemList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "url": "https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html" },
-              { "@type": "ListItem", "position": 2, "url": "https://intitech.dev/notes/attendance-proxy.html" },
-              { "@type": "ListItem", "position": 3, "url": "https://intitech.dev/notes/measurement-books.html" },
-              { "@type": "ListItem", "position": 4, "url": "https://intitech.dev/notes/hash-is-a-receipt.html" }
-            ]
-          }
+          "name": "Notes",
+          "isPartOf": { "@id": "https://intitech.dev/notes/#blog" }
         },
         {
           "@type": "BreadcrumbList",
@@ -104,136 +92,97 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
             <nav class="site-nav" id="site-nav" aria-label="Primary">
                 <a href="../work/index.html">Systems</a>
-                <a href="../paperless.html">Paperless</a>
-                <a href="../notes/">Notes</a>
+                <a href="../about.html">About</a>
+                <a href="../notes/" aria-current="page">Notes</a>
                 <a class="nav-cta" href="../paperless.html#audit">Work with me</a>
             </nav>
         </div>
     </header>
 
     <main id="main">
-
         <div class="wrap page-head">
             <p class="breadcrumb"><a href="../index.html">INTITECH</a> / Notes</p>
-            <h1>Notes from the build.</h1>
+            <h1>Notes</h1>
             <p class="lede">
-                Each note follows one decision from a working system: the constraint, the trade-off, and the
-                number I still cannot claim.
-            </p>
-            <p class="constraint-line">
-                <span class="constraint-label">Series</span>
-                <span>attendance</span>
-                <span>measurements</span>
-                <span>records</span>
+                Short, honest logs from real builds. What broke, what I tried first, what actually fixed it,
+                and what I would do differently next time. Written straight from shipping offline-first systems
+                in Akure, Nigeria.
             </p>
         </div>
 
-        <div class="wrap case-body notes-body">
+        <div class="wrap notes-body">
+            <div class="notes-filters" role="group" aria-label="Filter notes by topic">
+                <button class="notes-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="notes-filter" type="button" data-filter="seo-geo" aria-pressed="false">SEO / GEO</button>
+                <button class="notes-filter" type="button" data-filter="debugging" aria-pressed="false">Debugging</button>
+                <button class="notes-filter" type="button" data-filter="offline-first" aria-pressed="false">Offline-First</button>
+                <button class="notes-filter" type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
+            </div>
 
-            <ol class="notes-list">
-                <li class="notes-item">
+            <ol class="notes-list" id="notesList">
+                <li class="notes-item" data-tags="seo-geo debugging">
                     <a class="notes-entry" href="cloudflare-blocked-my-ai-search.html">
-                        <span class="n">N-04</span>
+                        <span class="notes-meta">26 Dec 2026</span>
                         <div>
                             <h2>Cloudflare was quietly telling Google's AI to leave my site.</h2>
-                            <p>My repo robots.txt only said Allow: /. Meanwhile the edge injected ai-train=no across seven domains while I wondered why AI fetchers bounced.</p>
+                            <p>My repo robots.txt only said Allow: /. Meanwhile Cloudflare Managed robots.txt was injecting ai-train=no across seven domains while I wondered why AI fetchers bounced.</p>
+                            <span class="notes-tag">SEO / GEO</span>
+                            <span class="notes-tag">Debugging</span>
                         </div>
-                        <span class="go">Read →</span>
-                    </a>
-                </li>
-                <li class="notes-item">
-                    <a class="notes-entry" href="attendance-proxy.html">
-                        <span class="n">N-01</span>
-                        <div>
-                            <h2>A signature proves a hand, not a body.</h2>
-                            <p>Four hundred students, eighty seats, and a sheet that cannot tell who is in the room. What a rotating token changes, and what it does not.</p>
-                        </div>
-                        <span class="go">Read →</span>
-                    </a>
-                </li>
-                <li class="notes-item">
-                    <a class="notes-entry" href="measurement-books.html">
-                        <span class="n">N-02</span>
-                        <div>
-                            <h2>A measurement is a place on a body.</h2>
-                            <p>Three exercise books, a water-damaged page, and a waist that could be 32 or 38. Why a form is the wrong shape for tailoring.</p>
-                        </div>
-                        <span class="go">Read →</span>
-                    </a>
-                </li>
-                <li class="notes-item">
-                    <a class="notes-entry" href="hash-is-a-receipt.html">
-                        <span class="n">N-03</span>
-                        <div>
-                            <h2>A hash is a receipt, not a lock.</h2>
-                            <p>Paper hides edits. So does an edit button. What tamper evidence can prove, and the three things it cannot replace.</p>
-                        </div>
-                        <span class="go">Read →</span>
+                        <span class="notes-go">Read →</span>
                     </a>
                 </li>
             </ol>
 
-            <p class="notes-feed-line">
-                <span>Four notes · 26 Dec 2026</span>
+            <p class="notes-empty" id="notesEmpty" hidden>No notes in this topic yet. More coming as things break and get fixed.</p>
+
+            <div class="notes-feed-line">
+                <span id="notesCount">1 note · rebuilt from scratch 26 Dec 2026</span>
                 <a href="feed.xml">RSS feed →</a>
-            </p>
-
-            <div class="cta-band">
-                <p><strong>Bring the process.</strong> One notebook, one month. We will break it on a call and write down what survives.</p>
-                <a class="btn btn-primary" href="../paperless.html#audit">Book the audit <span aria-hidden="true">→</span></a>
             </div>
-
-            <nav class="article-nav" aria-label="Section">
-                <a href="../field-notes/">← Field notes</a>
-                <a href="../work/index.html">Systems →</a>
-            </nav>
         </div>
-
     </main>
 
     <footer class="site-footer">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div>
-                    <a class="footer-brand" href="../index.html">
-                        <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
-                        <span class="brand-name">INTITECH</span>
-                    </a>
-                    <p class="footer-tagline">Software that survives the real world.</p>
-                    <p class="presence">
-                        <span class="presence-label">Akure</span>
-                        <span id="clock">--:--</span><span class="presence-zone">WAT</span>
-                    </p>
-                </div>
-                <div>
-                    <p class="footer-col-title">Elsewhere</p>
-                    <div class="footer-links">
-                        <a href="https://github.com/intisor" target="_blank" rel="noopener">GitHub ↗</a>
-                        <a href="https://x.com/intitechdev" target="_blank" rel="noopener">X / Twitter ↗</a>
-                        <a href="https://linkedin.com/in/intitechdev" target="_blank" rel="noopener">LinkedIn ↗</a>
-                        <a href="https://intitech.substack.com" target="_blank" rel="noopener">Substack ↗</a>
-                    </div>
-                </div>
-                <div>
-                    <p class="footer-col-title">Site</p>
-                    <div class="footer-links">
-                        <a href="../work/index.html">Systems</a>
-                        <a href="../paperless.html">Paperless</a>
-                        <a href="../approach/index.html">Approach</a>
-                        <a href="../notes/">Notes</a>
-                        <a href="../lab/">Lab</a>
-                        <a href="../privacy.html">Privacy</a>
-                        <a href="mailto:abdulawwalintisor777@gmail.com">Email</a>
-                    </div>
-                </div>
-            </div>
-            <div class="colophon">
-                <span>© 2026 Abdulawwal Intisor Mawupego</span>
-                <span>Static HTML · no framework · no trackers</span>
-            </div>
+        <div class="wrap footer-inner">
+            <span>INTITECH · Abdulawwal Intisor Mawupego · Akure, Nigeria</span>
+            <nav aria-label="Footer">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../intisor.html">Intisor</a>
+                <a href="../work/index.html">Systems</a>
+                <a href="feed.xml">RSS</a>
+            </nav>
         </div>
     </footer>
 
-    <script src="../script.js" defer></script>
+    <script>
+        const navBtn = document.querySelector('.nav-toggle');
+        const nav = document.getElementById('site-nav');
+        if (navBtn && nav) {
+            navBtn.addEventListener('click', () => {
+                const open = nav.classList.toggle('open');
+                navBtn.setAttribute('aria-expanded', String(open));
+            });
+        }
+        const filters = document.querySelectorAll('.notes-filter');
+        const items = document.querySelectorAll('.notes-item');
+        const empty = document.getElementById('notesEmpty');
+        const count = document.getElementById('notesCount');
+        filters.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const tag = btn.dataset.filter;
+                filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+                let visible = 0;
+                items.forEach((item) => {
+                    const show = tag === 'all' || (item.dataset.tags || '').split(' ').includes(tag);
+                    item.hidden = !show;
+                    if (show) visible += 1;
+                });
+                if (empty) empty.hidden = visible > 0;
+                if (count) count.textContent = `${visible} ${visible === 1 ? 'note' : 'notes'}`;
+            });
+        });
+    </script>
 </body>
 </html>
