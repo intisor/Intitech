@@ -1,0 +1,14 @@
+{
+  "name": "@intitech/place-pulse",
+  "version": "1.0.0",
+  "description": "Shared zero-dependency PlacePulse / Geo-Ledger contract, validation, progressive disclosure, alias clustering, and dead-zone health helpers for the INTITECH ecosystem.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/place-pulse.test.mjs"
+  },
+  "license": "MIT"
+}

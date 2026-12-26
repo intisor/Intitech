@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intitech.dev/schemas/place_pulse.v1.schema.json",
+  "title": "PlacePulse v1",
+  "description": "Append-only, privacy-first location intelligence event emitted passively across the INTITECH ecosystem.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pulse_id",
+    "idempotency_key",
+    "source_app",
+    "actor_role",
+    "consent_ref",
+    "h3_res7",
+    "h3_res9",
+    "anchor_method",
+    "time_context",
+    "trust_tier",
+    "occurred_at_utc_ms"
+  ],
+  "properties": {
+    "schema_version": { "const": "place_pulse.v1" },
+    "pulse_id": { "type": "string", "minLength": 8 },
+    "idempotency_key": { "type": "string", "minLength": 4 },
+    "source_app": { "type": "string", "minLength": 2 },
+    "actor_role": {
+      "type": "string",
+      "enum": ["vendor", "customer", "trader", "student", "lecturer", "lender", "borrower", "engineer", "device", "household"]
+    },
+    "consent_ref": { "type": "string", "minLength": 4 },
+    "h3_res7": { "type": "string", "minLength": 8, "maxLength": 20 },
+    "h3_res9": { "type": "string", "minLength": 8, "maxLength": 20 },
+    "raw_anchor_text": { "type": ["string", "null"], "maxLength": 400 },
+    "normalized_aliases": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 120 }
+    },
+    "nipost_code": { "type": ["string", "null"], "maxLength": 32 },
+    "sub_address": {
+      "type": ["object", "null"],
+      "properties": {
+        "zone": { "type": ["string", "null"] },
+        "building": { "type": ["string", "null"] },
+        "floor": { "type": ["string", "null"] },
+        "wing": { "type": ["string", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "signboard": { "type": ["string", "null"] }
+      }
+    },
+    "human_proxy": {
+      "type": ["object", "null"],
+      "properties": {
+        "role": { "type": "string" },
+        "cue": { "type": "string", "maxLength": 240 }
+      }
+    },
+    "visual_refs": {
+      "type": ["object", "null"],
+      "properties": {
+        "turning_point_key": { "type": ["string", "null"] },
+        "final_target_key": { "type": ["string", "null"] },
+        "voice_clip_key": { "type": ["string", "null"] }
+      }
+    },
+    "verified_pin": {
+      "type": ["object", "null"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "accuracy_m": { "type": ["number", "null"], "minimum": 0 },
+        "encrypted": { "type": "boolean" }
+      }
+    },
+    "anchor_method": {
+      "type": "string",
+      "enum": ["gps", "qr_scan", "acoustic", "wifi_bssid", "manual_pin", "receipt_ocr", "delegated_link", "fixed_node"]
+    },
+    "integrity": {
+      "type": ["object", "null"],
+      "properties": {
+        "mock_gps_detected": { "type": "boolean" },
+        "ip_region_match": { "type": ["boolean", "null"] },
+        "clock_skew_ms": { "type": ["number", "null"] }
+      }
+    },
+    "time_context": {
+      "type": "object",
+      "required": ["tz", "logical_day", "iso_weekday", "hour_bucket"],
+      "properties": {
+        "tz": { "type": "string" },
+        "logical_day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "iso_weekday": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "hour_bucket": { "type": "integer", "minimum": 0, "maximum": 23 },
+        "event_flags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "friction_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["bike_restricted", "entry_fee", "untarred", "flood_prone", "one_way_trap", "night_gate_lock", "market_hours", "jumuah_congestion", "owambe_blockage"]
+      }
+    },
+    "approach_note": { "type": ["string", "null"], "maxLength": 240 },
+    "presence_state": {
+      "type": ["string", "null"],
+      "enum": ["at_shop", "out_call_first", "unknown", null]
+    },
+    "trust_tier": {
+      "type": "string",
+      "enum": ["public_hex", "approved_only", "paid_order_only", "internal_audit"]
+    },
+    "sync_telemetry": {
+      "type": ["object", "null"],
+      "properties": {
+        "queued_offline": { "type": "boolean" },
+        "retry_count": { "type": "integer", "minimum": 0 },
+        "offline_duration_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "occurred_at_utc_ms": { "type": "integer", "minimum": 0 },
+    "elapsed_realtime_ms": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}
