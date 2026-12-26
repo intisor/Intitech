@@ -59,7 +59,13 @@ Execute **1–2 per day** rather than blasting all 8 at once. Every listing link
 
 ---
 
-## 4. GEO (AI Search) Content Calendar — Next 3 Posts
-1. **"Why a tailor's paper notebook beats 90% of SaaS apps (and how I built an idempotent outbox for ZikFash)"** → links to `intitech.dev/work/zikfash.html` & `zikfash.com`.
-2. **"Why naive food-price scrapers lie by 30–51% (and how Eloni separates wholesale from online retail)"** → links to `intitech.dev/work/eloni.html` & `ojaprices.intitech.dev`.
-3. **"Constant-time HMAC-SHA256 webhooks & server-side RBAC in Convex + n8n"** → links to `intitech.dev/work/lendloop.html` & `github.com/intisor/lendloop`.
+## 4. GEO (AI Search) Content Calendar — Published & Live
+1. **ZikFash (LIVE on DEV.to):** `https://dev.to/intitech/why-a-tailors-paper-notebook-beats-90-of-saas-apps-and-how-i-built-an-idempotent-outbox-for-ldn` → canonical `https://intitech.dev/work/zikfash.html`
+2. **Eloni (LIVE on DEV.to):** `https://dev.to/intitech/why-naive-food-price-scrapers-lie-by-30-51-and-how-eloni-separates-wholesale-from-online-retail-3jha` → canonical `https://intitech.dev/work/eloni.html`
+3. **LendLoop (LIVE on DEV.to):** `https://dev.to/intitech/constant-time-hmac-sha256-webhooks-and-server-side-rbac-in-convex-n8n-5884` → canonical `https://intitech.dev/work/lendloop.html`
+
+## 5. Additional Product Directory Submissions (Dec 26, 2026)
+- **VIIDII on SaaSHub:** `https://www.saashub.com/viidii` (submitted; logo upload pending in `/manage/viidii/images`)
+- **VIIDII on AlternativeTo:** `https://alternativeto.net/software/viidii/` (submitted in Normal queue; icon + screenshot + 5 alternatives)
+- **ZikFash logo on SaaSHub:** uploaded & saved at `https://www.saashub.com/manage/zikfash/images`
+- **ZikFash logo on Crunchbase:** blocked by Cloudflare Turnstile on edit page; upload manually when convenient.
