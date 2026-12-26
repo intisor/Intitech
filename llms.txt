@@ -12,6 +12,8 @@
 
 ## Core Portfolio & Case Studies (with Inline SVG Architecture Diagrams)
 - [INTITECH Portfolio](https://intitech.dev/): Overview of offline-first systems, engineering approach, and business digitization services.
+- [About Intisor Abdulawwal (INTITECH)](https://intitech.dev/about.html): Full founder story, philosophy, recognition (1st Place FUTA MTC 6.0 & DigiPlus R2M), and links to all 8 live project /about pages.
+- [Intisor (اِنْتِصَار) — Meaning, Root, Etymology & Disambiguation](https://intitech.dev/intisor.html): Authoritative Arabic linguistic reference for Intisor (root ن-ص-ر, Form VIII maṣdar, Quranic verses 54:10 / 42:39 / 42:41, spelling variants, and entity disambiguation).
 - [Systems & Architecture Case Studies](https://intitech.dev/work/): Complete index of 11 core systems and R&D archive.
 - [CV](https://intitech.dev/cv/): Current engineering CV.
 - [Paperless Systems for Businesses](https://intitech.dev/paperless.html): Replacing notebooks, roll calls, and manual reporting with offline-first software.

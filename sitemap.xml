@@ -13,6 +13,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://intitech.dev/intisor.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://intitech.dev/work/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
