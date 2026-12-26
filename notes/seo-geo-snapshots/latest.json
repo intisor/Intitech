@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-26T10:44:19.419Z",
-  "avgScore": 86,
+  "checkedAt": "2026-12-26T11:21:22.921Z",
+  "avgScore": 93,
   "results": [
     {
       "name": "intitech.dev (Hub)",
       "url": "https://intitech.dev/",
       "status": 200,
-      "ttfbMs": 1084,
+      "ttfbMs": 1920,
       "score": 100,
       "title": "Intisor · Software that survives the real world · INTITECH",
       "hasBrandInTitle": true,
@@ -18,7 +18,7 @@
       "name": "zikfash.com",
       "url": "https://zikfash.com/",
       "status": 200,
-      "ttfbMs": 2070,
+      "ttfbMs": 765,
       "score": 100,
       "title": "ZikFash — Digital Measurement Book, AI Fashion Studio & Tailor Operating System",
       "hasBrandInTitle": false,
@@ -30,22 +30,19 @@
       "name": "viidii.app",
       "url": "https://viidii.app/",
       "status": 200,
-      "ttfbMs": 796,
-      "score": 80,
-      "title": "VIIDII — The Verified Attendance App | When Attendance Matters, VIIDII Is Your App",
+      "ttfbMs": 659,
+      "score": 100,
+      "title": "VIIDII â€” The Verified Attendance App | When Attendance Matters, VIIDII Is Your App",
       "hasBrandInTitle": false,
       "sameAsCount": 0,
-      "llmsBytes": 0,
-      "missing": [
-        "llms_txt",
-        "backlink_hub"
-      ]
+      "llmsBytes": 930,
+      "missing": []
     },
     {
       "name": "iweoja.intitech.dev",
       "url": "https://iweoja.intitech.dev/",
       "status": 200,
-      "ttfbMs": 794,
+      "ttfbMs": 567,
       "score": 35,
       "title": "Iwe Oja — Voice Market Book for Nigerian Traders",
       "hasBrandInTitle": false,
@@ -64,7 +61,7 @@
       "name": "ojaprices.intitech.dev (Eloni)",
       "url": "https://ojaprices.intitech.dev/",
       "status": 200,
-      "ttfbMs": 2028,
+      "ttfbMs": 609,
       "score": 100,
       "title": "Eloni — Open African Market &amp; Commodity Price Feed",
       "hasBrandInTitle": false,
@@ -76,59 +73,49 @@
       "name": "kilanje.intitech.dev",
       "url": "https://kilanje.intitech.dev/",
       "status": 200,
-      "ttfbMs": 954,
-      "score": 95,
+      "ttfbMs": 519,
+      "score": 100,
       "title": "KILANJE — Your Kitchen, Your Budget, Your Foodbox",
       "hasBrandInTitle": false,
       "sameAsCount": 2,
       "llmsBytes": 778,
-      "missing": [
-        "backlink_hub"
-      ]
+      "missing": []
     },
     {
       "name": "tazun.intitech.dev",
       "url": "https://tazun.intitech.dev/",
       "status": 200,
-      "ttfbMs": 1759,
-      "score": 70,
+      "ttfbMs": 825,
+      "score": 100,
       "title": "Tazun — Skip Explicit &amp; Bad Lyrics Automatically on Spotify, YouTube Music &amp; Apple Music",
       "hasBrandInTitle": false,
-      "sameAsCount": 0,
-      "llmsBytes": 0,
-      "missing": [
-        "llms_txt",
-        "sitemap_xml",
-        "backlink_hub"
-      ]
+      "sameAsCount": 2,
+      "llmsBytes": 815,
+      "missing": []
     },
     {
       "name": "owomida.intitech.dev",
       "url": "https://owomida.intitech.dev/",
       "status": 200,
-      "ttfbMs": 2937,
-      "score": 95,
+      "ttfbMs": 1210,
+      "score": 100,
       "title": "Owomida — Where did the money actually go?",
       "hasBrandInTitle": false,
       "sameAsCount": 2,
       "llmsBytes": 345,
-      "missing": [
-        "backlink_hub"
-      ]
+      "missing": []
     },
     {
       "name": "musta.intitech.dev",
       "url": "https://musta.intitech.dev/",
       "status": 200,
-      "ttfbMs": 767,
-      "score": 95,
+      "ttfbMs": 484,
+      "score": 100,
       "title": "MustaCreates",
       "hasBrandInTitle": false,
       "sameAsCount": 2,
       "llmsBytes": 346,
-      "missing": [
-        "backlink_hub"
-      ]
+      "missing": []
     }
   ]
 }
