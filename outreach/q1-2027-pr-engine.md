@@ -40,6 +40,25 @@ BACKLOG -> SCOUTED -> CLAIMED -> PR_OPEN -> PINGED -> REPLIED -> CONVERTED
 
 ---
 
+## 2B. INTITECH Survival Audit (Clone First — Don't Wait for Open Issues)
+
+Open issues attract 10 competing PRs. Cloning the repo and auditing it through the **INTITECH lens** finds high-signal bugs nobody has reported yet:
+
+1. **Silent save failures / swallowed errors** — `catch {}`, `console.error` only, buttons that show success or do nothing when the API rejects/times out.
+2. **Missing idempotency / double-click duplicates** — non-idempotent POST/mutations with no disabled-on-flight state or `Idempotency-Key` under flaky 3G retries.
+3. **Flaky network / offline cliff** — no timeout (`AbortSignal.timeout`), no retry backoff, or form state wiped on reload/drop.
+4. **Float math on money / durations** — `Number`/`float` touching currency, balances, or rounding-sensitive totals instead of integer minor units.
+5. **Unbounded polling / memory leaks** — `setInterval` without cleanup, unguarded DB/serverless wake loops, unbounded SSE/channel queues.
+6. **Hardcoded timezone / DST assumptions** — `new Date().toISOString().slice(0,10)` breaking streaks, billing days, or local midnight outside UTC.
+7. **Windows / low-end Android friction** — POSIX shell assumptions, hardcoded `/` paths, heavy eager bundles, missing keyboard/touch targets.
+8. **Input coercion & human-messiness traps** — stripping whitespace/newlines, rejecting leading zeros, blocking paste, or wiping drafts on validation error.
+9. **Trust & privacy leaks** — unencrypted PII in public queries/logs, missing replay windows on webhooks, non-constant-time HMAC comparisons.
+10. **Edge vs git drift** — assuming repo config equals live deployed headers/robots/CORS without verifying the response bytes.
+
+**Rule:** Find **1** real, reproducible bug with a minimal failing test or video/timing proof -> open the smallest clean PR -> send Message A (no job ask in msg #1).
+
+---
+
 ## 3. On-Demand Issue Scout Command
 
 Run from `Intitech/` anytime (requires `gh` authenticated):
