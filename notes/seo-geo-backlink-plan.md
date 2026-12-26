@@ -87,15 +87,19 @@ Execute **1–2 per day** rather than blasting all 8 at once. Every listing link
 
 To beat unrelated entities (`inti-tech.com`, `intitech.us`, and the `intisor` nasyid music group), publish original, deeply technical engineering articles pairing the exact entity string **`Intisor Abdulawwal (INTITECH)`** with `https://intitech.dev/` and real GitHub repos. Avoid spammy link farms; stick to high-DR developer & publishing platforms that Google and LLMs already cite.
 
-### Ready-to-Publish Wave 2 Drafts (`notes/geo-posts/`)
-4. `04-geo-ledger-west-africa-offline-location.md` (Canonical: `https://intitech.dev/`)
-   - Keywords: offline-first location intelligence, West Africa Geo-Ledger, H3 spatial grid, ghost landmarks, progressive disclosure.
-5. `05-viidii-acoustic-gps-presence-verification.md` (Canonical: `https://intitech.dev/work/viidii.html`)
-   - Keywords: acoustic attendance verification, CGNAT geofencing, `.NET 10`, anti-proxy attendance.
-6. `06-owomida-client-side-pdf-kobo-ledger.md` (Canonical: `https://owomida.intitech.dev/`)
-   - Keywords: client-side PDF parsing, Nigerian bank statement parser, integer kobo math, `pdfjs-dist`, zero-upload fintech.
-7. `07-scrooge-zero-token-connector-qa-agent.md` (Canonical: `https://github.com/intisor/scrooge`)
-   - Keywords: Fly.io Sprites, zero-token connectors, Playwright adversarial QA, Hack-mas 2026.
+### Published Wave 2 Drafts (`notes/geo-posts/` — LIVE on DEV.to + Substack!)
+4. **Geo-Ledger (Place-Pulse)** (`04-geo-ledger-west-africa-offline-location.md`, canonical: `https://intitech.dev/`)
+   - DEV.to: `https://dev.to/intitech/why-static-maps-break-in-west-africa-and-how-we-built-a-passive-geo-ledger-across-7-apps-4ama`
+   - Substack: `https://intitech.substack.com/p/why-static-maps-break-in-west-africa`
+5. **VIIDII Acoustic/CGNAT Integrity** (`05-viidii-acoustic-gps-presence-verification.md`, canonical: `https://intitech.dev/work/viidii.html`)
+   - DEV.to: `https://dev.to/intitech/proxy-proof-campus-attendance-on-budget-android-phones-acoustic-beacons-and-cgnat-aware-integrity-1lnj`
+   - Substack: `https://intitech.substack.com/p/proxy-proof-campus-attendance-on`
+6. **Owomida Client-Side PDF + Integer Kobo** (`06-owomida-client-side-pdf-kobo-ledger.md`, canonical: `https://owomida.intitech.dev/`)
+   - DEV.to: `https://dev.to/intitech/parsing-nigerian-bank-statement-pdfs-in-the-browser-with-integer-kobo-math-zero-server-uploads-lnl`
+   - Substack: `https://intitech.substack.com/p/parsing-nigerian-bank-statement-pdfs`
+7. **Scrooge Zero-Token Sprites QA** (`07-scrooge-zero-token-connector-qa-agent.md`, canonical: `https://github.com/intisor/scrooge`)
+   - DEV.to: `https://dev.to/intitech/zero-token-secrets-and-adversarial-qa-building-scrooge-on-flyio-sprites-for-hack-mas-3k3c`
+   - Substack: `https://intitech.substack.com/p/zero-token-secrets-and-adversarial`
 
 ### Best Free High-DR Syndication Targets (Always Set `canonical_url`!)
 | Platform | DR / Signal | What to Post |
