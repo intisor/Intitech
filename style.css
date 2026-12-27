@@ -3604,3 +3604,104 @@ h3 {
         break-inside: avoid;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Work index: 4-tier editorial grouping & monochrome filters
+   -------------------------------------------------------------------------- */
+
+.tier-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.tier-filter {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: 0.35rem 0.7rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+
+.tier-filter:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.tier-filter[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+.tier-block {
+    margin-bottom: 3rem;
+}
+
+.tier-block[hidden] {
+    display: none;
+}
+
+.tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.tier-head h2 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.tier-kicker {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.project-list--flagship .project {
+    padding-block: 1.85rem;
+}
+
+.project-list--flagship .project h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+}
+
+.project h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+}
+
+.project h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.project h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+@media print {
+    .tier-filters {
+        display: none;
+    }
+}
