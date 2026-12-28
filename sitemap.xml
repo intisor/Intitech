@@ -97,8 +97,26 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://intitech.dev/work/ujify.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://intitech.dev/work/eloni.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intitech.dev/work/tazun.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intitech.dev/work/iwe-oja.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intitech.dev/work/lendloop.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -155,12 +173,6 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://intitech.dev/zikfash/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://intitech.dev/chatlasso/</loc>
