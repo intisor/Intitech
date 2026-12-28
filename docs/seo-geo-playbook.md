@@ -54,12 +54,12 @@ Owner: **Abdulawwal Intisor Mawupego** (`INTITECH` · `https://intitech.dev`)
 
 | Item | Root Cause / Status | Action Needed |
 |---|---|---|
-| **`iweoja.intitech.dev`** | **Back online (`HTTP 200` verified live)** — tunnel `42b75075-d0b7-4434-994c-3d54c0cf9fa5.cfargotunnel.com` | Re-check in next Ahrefs crawl (should clear `robots.txt` error automatically) |
-| **`poultry.intitech.dev` (`HTTP 530`)** | Cloudflare Tunnel `17914cb3-9b93-4c91-b042-50d528b30169.cfargotunnel.com` origin is offline | Start host + `cloudflared`, or point to a static Cloudflare Pages showcase |
-| **`i.intitech.dev` (Timeout)** | No DNS record present (SmallURL offline) | Re-deploy SmallURL or remove remaining references |
+| **`iweoja.intitech.dev`** | **Fixed permanently via `iweoja-seo-edge` Worker** (6/6 routes `HTTP 200` 24/7, decoupled from tunnel) | Done — clears automatically on next crawl |
+| **`poultry.intitech.dev` (`HTTP 530`)** | Cloudflare Tunnel `17914cb3-9b93-4c91-b042-50d528b30169.cfargotunnel.com` origin is offline | **Ignored intentionally** per owner |
+| **`i.intitech.dev` (SmallURL)** | No DNS record present (SmallURL offline) | **URL references removed** across `index.html` and `work/smallurl.html` (kept build write-up) |
 | **`digitance.intitech.dev` (Timeout)** | Points to `digitance-api.onrender.com` (Render cold-start) | **Ignored intentionally** per owner |
-| **`Canonical points to redirect` (5 URLs)** | `ojaprices`, `eloni`, `musta`, `kilanje`, `owomida` `/about` pages list `.../about.html` as canonical while Cloudflare Pages 308-redirects `.html` → clean URL | Update `<link rel="canonical">` in each sibling repo to drop `.html` |
-| **`Multiple meta description tags` (1–2 URLs)** | `kilanje.intitech.dev/` and `owomida.intitech.dev/` served 2 description tags in prior crawl | Redeploy sibling repos & re-check in next Monday Ahrefs crawl |
+| **`Canonical points to redirect` (5 URLs)** | `ojaprices`/`eloni`, `musta`, `kilanje` `/about` pages listed `.../about.html` while Cloudflare Pages 308-redirects `.html` → clean URL | **Fixed in source repos** (`oja-prices`, `MustaCreates`, `KILANJE`); `owomida` clean |
+| **`Multiple meta description tags` (1–2 URLs)** | Prior crawl saw 2 tags on `kilanje` / `owomida` | Source `index.html` files verified single `<meta name="description">`; clears on next deploy/crawl |
 | **Ahrefs `Machine readability` (`25`)** | Driven by `Structured data has Google rich results validation error` (`10` notices), `Article` schema/dates missing on `notes/` (`3`), and `Organization` schema missing on sibling subdomains (`5`) | Add `Article` JSON-LD + `datePublished` to notes, validate `intitech.dev` in Google Rich Results Test |
 | **Bing #3 → #1 (`intitech`)** | Bing only sees `3` referring domains (`0` with anchor text `"INTITECH"`) | Use `"INTITECH"` as anchor text on new links (store listings, GitHub, DEV.to, Substack, LinkedIn) |
 | **Knowledge Panel (`"Intisor Abdulawwal"`)** | Single-word `intisor` panel belongs to Malaysian nasyid band (music feeds) | Target uncontested **`"Intisor Abdulawwal"`**; upload 2–3 short 60s demos to YouTube and add to `Person.sameAs` |
