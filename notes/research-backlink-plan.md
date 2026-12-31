@@ -47,3 +47,17 @@
 - **GitHub:** `https://github.com/intisor`
 - **Anchor Text Rule:** Prefer **`INTITECH`** and **`intitech.dev`** on external listings and citation footers.
 - **Rule of Integrity:** Never fabricate user-study metrics or synthetic benchmarks; report `"not measured"` for anything not directly measured.
+
+---
+
+## 4. Bing Places for Business Status (Updated Dec 31, 2026)
+- **Listing Draft ID (`bizid`):** `9fac4f96-f27e-4795-b6e1-3f452ce1f9fb`
+- **Status:** `Needs verification` (user selected **Verify later**)
+- **Saved Details:** `INTITECH` · Category: `Software development` · Address: `Funmine Hostel, beside Cakes and Pastries, Stateline Road, Akure, Ondo State 340252, Nigeria` · Phone: `+234 703 637 9115` · Website: `https://intitech.dev`
+- **Locked Until Verified:** Email, Description, Social profiles (`LinkedIn`, `Twitter/X`, `YouTube`, etc. — no GitHub field), Hours, and Service-area / address-visibility toggle.
+- **Fastest Unlock Path:** Either request the **Mail PIN** when ready, **or** verify a **Google Business Profile** first and use **Import from Google** in Bing Places (often bypasses postcard verification).
+- **Ready Copy Once Unlocked:**
+  - **Description:** `INTITECH (intitech.dev) is the offline-first software engineering practice of Abdulawwal Intisor Mawupego in Akure, Nigeria. We build deterministic, low-bandwidth systems for paper records, flaky networks, power cuts, and budget Android phones — including ZikFash, VIIDII, Owomida, Tazun, KoraLoop, ChatLasso, and Scrooge.`
+  - **Email:** `abdulawwalintisor777@gmail.com`
+  - **Socials:** LinkedIn `https://www.linkedin.com/in/intitechdev/` · X `https://x.com/intitechdev` · YouTube `https://www.youtube.com/@IntitechDev`
+
