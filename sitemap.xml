@@ -68,9 +68,15 @@
   </url>
   <url>
     <loc>https://intitech.dev/notes/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intitech.dev/notes/2026-year-of-absolute-lock-in.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://intitech.dev/notes/cloudflare-blocked-my-ai-search.html</loc>

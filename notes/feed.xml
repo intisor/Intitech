@@ -6,8 +6,16 @@
     <description>Real debugging notes, architecture trade-offs, and field lessons from building offline-first software in Nigeria.</description>
     <language>en</language>
     <copyright>© 2026 Abdulawwal Intisor Mawupego</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 23:40:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:18:00 +0100</lastBuildDate>
     <atom:link href="https://intitech.dev/notes/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>2026: The Year of Absolute Lock-in</title>
+      <link>https://intitech.dev/notes/2026-year-of-absolute-lock-in.html</link>
+      <guid isPermaLink="true">https://intitech.dev/notes/2026-year-of-absolute-lock-in.html</guid>
+      <pubDate>Thu, 31 Dec 2026 13:18:00 +0100</pubDate>
+      <description>Sleeping at SOC, winning MTC 6.0 and DigiPlus R2M back-to-back, pitching ZikFash shop to shop in Shomolu and Festac, and learning to keep moving regardless of mood.</description>
+    </item>
 
     <item>
       <title>Cloudflare was quietly telling Google's AI to leave my site</title>
