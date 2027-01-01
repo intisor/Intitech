@@ -59,6 +59,14 @@
         setInterval(tick, 30000);
     })();
 
+    /* ---------------------------------------------------------------- year */
+    (function initYear() {
+        var year = String(new Date().getFullYear());
+        document.querySelectorAll('.js-year').forEach(function (el) {
+            el.textContent = year;
+        });
+    })();
+
     /* ------------------------------------------------------------ console */
     var inti = {
         help: function () {
